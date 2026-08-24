@@ -7,13 +7,20 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 export default function Hero() {
   const [heroLoaded, setHeroLoaded] = useState(false);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setHeroLoaded(true);
-    }, 100);
+useEffect(() => {
+  const handleLoaderFinished = () => {
+    setHeroLoaded(true);
+  };
 
-    return () => clearTimeout(timer);
-  }, []);
+  window.addEventListener("ayorix-loader-finished", handleLoaderFinished);
+
+  return () => {
+    window.removeEventListener(
+      "ayorix-loader-finished",
+      handleLoaderFinished
+    );
+  };
+}, []);
 
   return (
     <section
@@ -43,7 +50,7 @@ export default function Hero() {
               <span className="h-[5px] w-[5px] shrink-0 rounded-full bg-[#9B6CFF]" />
 
               <span className="text-[9px] uppercase tracking-[0.2em] text-[#9B6CFF] sm:text-[10px] sm:tracking-[0.22em]">
-                Digital Solutions
+                Built on Values. Driven by Innovation.
               </span>
             </div>
 

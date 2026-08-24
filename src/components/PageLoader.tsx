@@ -18,8 +18,12 @@ export default function PageLoader() {
         setFadeOut(true);
 
         window.setTimeout(() => {
-          setShow(false);
-        }, 650);
+  setShow(false);
+
+  window.dispatchEvent(
+    new Event("ayorix-loader-finished")
+  );
+}, 650);
       }, remaining);
     };
 

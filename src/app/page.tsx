@@ -2,7 +2,7 @@ import dynamic from "next/dynamic";
 
 import Header from "../components/Header";
 import Hero from "../components/Hero";
-import ScrollToTopOnLoad from "../components/ScrollToTopOnLoad.tsx";
+
 
 // Below-the-fold sections
 const Services = dynamic(() => import("../components/Services"));
@@ -45,7 +45,7 @@ const MobileBottomCTA = dynamic(
 export default function Home() {
   return (
     <main className="bg-[var(--background)]">
-      <ScrollToTopOnLoad />
+  
 
       <Spotlight />
       <PremiumCursor />

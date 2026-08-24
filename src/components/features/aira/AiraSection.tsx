@@ -70,13 +70,7 @@ export default function AiraSection() {
 }, [messages, isTyping]);
 
 
-useEffect(() => {
-  if (!isTyping) {
-    requestAnimationFrame(() => {
-      inputRef.current?.focus();
-    });
-  }
-}, [isTyping]);
+
 
   // Refresh persistence
   useEffect(() => {

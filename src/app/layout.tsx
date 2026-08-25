@@ -3,7 +3,7 @@ import "./globals.css";
 import PageLoader from "../components/PageLoader";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://YOUR-DOMAIN.com"),
+  metadataBase: new URL("https://www.ayorix.in"),
 
   title: {
     default: "AYORIX — Premium Freelance Web Developer",
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "AYORIX — Premium Freelance Web Developer",
+    title: "AYORIX — Digital Solutions",
     description:
       "Custom websites, UI/UX and modern digital solutions — built directly with the developer.",
     type: "website",

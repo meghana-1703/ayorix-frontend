@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.ayorix.in"),
 
   title: {
-    default: "AYORIX — Premium Freelance Web Developer",
+    default: "AYORIX — Digital Solutions",
     template: "%s | AYORIX",
   },
 

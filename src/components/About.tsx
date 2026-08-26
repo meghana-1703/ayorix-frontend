@@ -69,7 +69,7 @@ export default function About() {
     tracking-[-0.05em]
   "
 >
-  A new freelance brand.
+  A premium freelance digital brand.
   <br />
   <span className="text-[#9B6CFF]">
     Built with purpose.
@@ -78,8 +78,7 @@ export default function About() {
 
           {/* Description */}
           <p className="mt-7 max-w-[520px] text-[16px] font-light leading-[1.85] text-[#777777] sm:mt-9 sm:text-[14px]">
-            AYORIX is built around a simple belief: good digital products
-            should feel intentional, useful and built to last.
+            AYORIX is built around a simple belief: good websites should feel intentional, useful and built to last.
           </p>
         </div>
 
@@ -154,9 +153,7 @@ export default function About() {
                   text-[#777777]
                 "
               >
-                AYORIX is a software company focused on building custom
-                digital products, from web applications and SaaS platforms
-                to AI-powered systems and thoughtful user experiences.
+               AYORIX is a premium freelance digital brand focused on creating custom websites, UI/UX experiences and modern digital solutions for businesses.
               </p>
             </div>
 
@@ -174,8 +171,7 @@ export default function About() {
                 lg:mt-1
               "
             >
-              Technology is used with purpose — not simply for the sake of
-              adding more to a product.
+             Every project is designed around the business, its goals and the people it serves — with technology used where it genuinely adds value.
             </p>
           </div>
 
@@ -237,9 +233,9 @@ export default function About() {
                   text-[#777777]
                 "
               >
-                Every project starts with understanding the problem before
-                deciding what should be built. The goal is clarity first,
-                followed by design, development and refinement.
+               Every project starts with understanding what you need and why you need it before deciding what to build.
+
+You’ll work directly with the developer throughout the process — from understanding the idea and shaping the experience to development, refinement and launch.
               </p>
             </div>
 
@@ -257,8 +253,7 @@ export default function About() {
                 lg:mt-1
               "
             >
-              Clear communication, thoughtful decisions and attention to
-              the details that shape the final experience.
+              Clear communication. Thoughtful decisions. No unnecessary complexity.
             </p>
           </div>
 
@@ -320,9 +315,9 @@ export default function About() {
                   text-[#777777]
                 "
               >
-                I care about creating digital experiences that are simple
-                to understand, strong in execution and aligned with the
-                business behind them.
+               I believe great digital work doesn’t need to be complicated.
+
+The goal is simple: clean design, strong development and an experience that feels right for your business and your customers.
               </p>
             </div>
 
@@ -340,8 +335,7 @@ export default function About() {
                 lg:mt-1
               "
             >
-              Less noise. Better decisions. A product that feels right for
-              the people using it.
+              Less noise. Better decisions. More intentional work.
             </p>
           </div>
         </div>
@@ -364,8 +358,7 @@ export default function About() {
           `}
         >
           <p className="max-w-[520px] text-[15px] font-light leading-[1.8] text-[#5F5F5F] sm:text-[14px]">
-            The ambition is simple: create work that feels considered today
-            and still makes sense tomorrow.
+           From the first idea to the final launch, I’ll help you build something you’re proud to put your name on.
           </p>
 
           <a

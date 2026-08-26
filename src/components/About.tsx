@@ -69,7 +69,7 @@ export default function About() {
     tracking-[-0.05em]
   "
 >
-  A premium freelance digital brand.
+  A new freelance brand.
   <br />
   <span className="text-[#9B6CFF]">
     Built with purpose.

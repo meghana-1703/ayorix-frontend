@@ -11,6 +11,7 @@ const Work = dynamic(() => import("../components/Work"));
 const Process = dynamic(() => import("../components/Process"));
 const About = dynamic(() => import("../components/About"));
 const MeetFounder = dynamic(() => import("../components/Meetfounder"));
+
 const Contact = dynamic(() => import("../components/contact"));
 const Footer = dynamic(() => import("../components/Footer"));
 
@@ -36,8 +37,10 @@ const ScrollProgress = dynamic(
 const BackToTop = dynamic(
   () => import("../components/BackToTop")
 );
-const MobileBottomCTA = dynamic(
-  () => import("../components/MobileBottomCTA")
+
+
+const AiraFloating = dynamic(
+  () => import("../components/features/aira/AiraFloating")
 );
 
 export default function Home() {
@@ -52,7 +55,7 @@ export default function Home() {
       <MobileTouchRipple />
       <ScrollProgress />
       <BackToTop />
-      <MobileBottomCTA />
+      
 
       <Header />
 
@@ -65,6 +68,7 @@ export default function Home() {
       <MeetFounder />
       <Contact />
       <Footer />
+      <AiraFloating />
     </main>
   );
 }

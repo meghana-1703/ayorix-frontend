@@ -108,7 +108,7 @@ useEffect(() => {
 
               {/* Start Project */}
               <a
-                href="#aira"
+                href="#contact"
                 aria-label="Start a project with AYORIX"
                 className="group flex items-center gap-3 sm:gap-4"
               >

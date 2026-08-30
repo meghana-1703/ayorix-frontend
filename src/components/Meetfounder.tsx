@@ -101,7 +101,7 @@ export default function MeetFounder() {
 
             {/* CTA */}
             <a
-              href="#aira"
+              href="#contact"
     className="
   group
   relative

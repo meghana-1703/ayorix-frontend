@@ -7,7 +7,7 @@ const navigation = [
   { label: "Home", href: "#home" },
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
-  { label: "AIRA", href: "#aira", status: true },
+
   { label: "Process", href: "#process" },
   { label: "About", href: "#about" },
 ];
@@ -108,34 +108,6 @@ export default function Header() {
                 >
                   {item.label}
 
-                  {/* AIRA status */}
-      {item.status && (
-  <span
-    className="relative flex h-3 w-3 items-center justify-center"
-    aria-label="AIRA available"
-  >
-    <span
-      className="
-
-        absolute
-        h-3 w-3
-        rounded-full
-        bg-emerald-400/25
-        animate-ping
-      "
-    />
-
-    <span
-      className="
-        relative
-        h-1.5 w-1.5
-        rounded-full
-        bg-emerald-400
-      "
-    />
-  </span>
-)}
-
                   {/* Active indicator */}
                  <span
   className={`absolute bottom-0 left-0 h-px bg-[#9B6CFF] transition-all duration-200 ${
@@ -208,18 +180,7 @@ export default function Header() {
                     <span className="flex items-center gap-2">
                       {item.label}
 
-                      {item.status && (
-  <span
-    className="relative flex h-3 w-3 items-center justify-center"
-    aria-label="AIRA available"
-  >
-    {/* Green pulse */}
-    <span className="absolute h-3 w-3 animate-ping rounded-full bg-emerald-400/25" />
-
-    {/* Green live dot */}
-    <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-400" />
-  </span>
-)}
+  
                     </span>
 
                     {isActive && (

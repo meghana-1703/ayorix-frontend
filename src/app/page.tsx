@@ -7,9 +7,7 @@ import Hero from "../components/Hero";
 // Below-the-fold sections
 const Services = dynamic(() => import("../components/Services"));
 const Work = dynamic(() => import("../components/Work"));
-const AiraSection = dynamic(
-  () => import("../components/features/aira/AiraSection")
-);
+
 const Process = dynamic(() => import("../components/Process"));
 const About = dynamic(() => import("../components/About"));
 const MeetFounder = dynamic(() => import("../components/Meetfounder"));
@@ -61,7 +59,7 @@ export default function Home() {
       <Hero />
       <Services />
       <Work />
-      <AiraSection />
+     
       <Process />
       <About />
       <MeetFounder />

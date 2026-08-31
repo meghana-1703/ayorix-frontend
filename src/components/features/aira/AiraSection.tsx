@@ -108,10 +108,14 @@ export default function AiraSection() {
   };
 
 const sendMessage = async (value: string) => {
+  const trimmedValue = value.trim();
+
+  if (!trimmedValue || isTyping) return;
+
   const userMessage: Message = {
     id: Date.now(),
     role: "user",
-    text: value,
+    text: trimmedValue,
   };
 
   setMessages((current) => [
@@ -121,6 +125,8 @@ const sendMessage = async (value: string) => {
 
   setInput("");
   setCustomOptionField(null);
+  setCustomOptionInput("");
+  setMultiSelect([]);
   setIsTyping(true);
 
   try {
@@ -129,7 +135,7 @@ const sendMessage = async (value: string) => {
       conversationId?: string;
       clientId?: string;
     } = {
-      message: value,
+      message: trimmedValue,
     };
 
     if (conversationId) {
@@ -139,17 +145,17 @@ const sendMessage = async (value: string) => {
     if (clientId) {
       body.clientId = clientId;
     }
-    
-const response = await fetch(
-  `${process.env.NEXT_PUBLIC_API_URL ?? "https://ayorix-backend.onrender.com"}/aira/chat`,
-  {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(body),
-  }
-);
+
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL ?? "https://ayorix-backend.onrender.com"}/aira/chat`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      }
+    );
 
     if (!response.ok) {
       throw new Error(
@@ -210,7 +216,7 @@ const response = await fetch(
   }
 };
 
-  const handleSubmit = async (
+const handleSubmit = async (
   event: FormEvent<HTMLFormElement>
 ) => {
   event.preventDefault();
@@ -220,6 +226,8 @@ const response = await fetch(
   if (!value || isTyping) return;
 
   await sendMessage(value);
+
+  setCustomOptionField(null);
 };
   
 
@@ -668,13 +676,14 @@ const response = await fetch(
                       type="button"
                       disabled={isTyping}
                       onClick={() => {
-                        if (option === "Other") {
-                          setCustomOptionField(
-                            message.text
-                          );
-                          setCustomOptionInput("");
-                          return;
-                        }
+ if (option === "Other") {
+  setCustomOptionField(message.text);
+  setInput("");
+  setTimeout(() => {
+    inputRef.current?.focus();
+  }, 0);
+  return;
+}
 
                         sendMessage(option);
                       }}

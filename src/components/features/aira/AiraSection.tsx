@@ -50,7 +50,6 @@ export default function AiraSection() {
   const [isTyping, setIsTyping] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [customOptionField, setCustomOptionField] = useState<string | null>(null);
-  const [customOptionInput, setCustomOptionInput] = useState("");
 
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [clientId, setClientId] = useState<string | null>(null);
@@ -125,7 +124,6 @@ const sendMessage = async (value: string) => {
 
   setInput("");
   setCustomOptionField(null);
-  setCustomOptionInput("");
   setMultiSelect([]);
   setIsTyping(true);
 
@@ -647,22 +645,13 @@ const handleSubmit = async (
           <div className="mt-4">
             <div className="flex flex-wrap gap-2">
               {message.options.map((option) => {
-                const isMultiSelectQuestion =
-                  message.text
-                    .toLowerCase()
-                    .includes("functionality") ||
-                  message.text
-                    .toLowerCase()
-                    .includes("features") ||
-                  message.text
-                    .toLowerCase()
-                    .includes("technology") ||
-                  message.text
-                    .toLowerCase()
-                    .includes("tech") ||
-                  message.text
-                    .toLowerCase()
-                    .includes("audience");
+               const isMultiSelectQuestion =
+  message.text
+    .toLowerCase()
+    .includes("features") ||
+  message.text
+    .toLowerCase()
+    .includes("audience");
 
                 const isSelected =
                   multiSelect.includes(option);
@@ -676,12 +665,14 @@ const handleSubmit = async (
                       type="button"
                       disabled={isTyping}
                       onClick={() => {
- if (option === "Other") {
+if (option === "Other") {
   setCustomOptionField(message.text);
   setInput("");
+
   setTimeout(() => {
     inputRef.current?.focus();
   }, 0);
+
   return;
 }
 
@@ -764,23 +755,14 @@ const handleSubmit = async (
 
             {/* CONTINUE FOR MULTI SELECT */}
 
-            {(
-              message.text
-                .toLowerCase()
-                .includes("functionality") ||
-              message.text
-                .toLowerCase()
-                .includes("features") ||
-              message.text
-                .toLowerCase()
-                .includes("technology") ||
-              message.text
-                .toLowerCase()
-                .includes("tech") ||
-              message.text
-                .toLowerCase()
-                .includes("audience")
-            ) &&
+          {(
+  message.text
+    .toLowerCase()
+    .includes("features") ||
+  message.text
+    .toLowerCase()
+    .includes("audience")
+) &&
               multiSelect.length > 0 && (
                 <button
                   type="button"
@@ -896,32 +878,31 @@ const handleSubmit = async (
         </div>
 
 
-        <input
+       <input
   ref={inputRef}
   value={input}
-          onChange={(event) =>
-            setInput(event.target.value)
-          }
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-         placeholder={
-  customOptionField
-    ? "Please specify..."
-    : "Tell AIRA about your idea..."
-}
-          disabled={isTyping}
-          className="
-            min-w-0
-            flex-1
-            bg-transparent
-            text-[13px]
-            font-light
-            text-[#D8D8D8]
-            outline-none
-            placeholder:text-[#414141]
-          "
-        />
-
+  onChange={(event) =>
+    setInput(event.target.value)
+  }
+  onFocus={() => setIsFocused(true)}
+  onBlur={() => setIsFocused(false)}
+  placeholder={
+    customOptionField
+      ? "Please specify..."
+      : "Tell AIRA about your idea..."
+  }
+  disabled={isTyping}
+  className="
+    min-w-0
+    flex-1
+    bg-transparent
+    text-[13px]
+    font-light
+    text-[#D8D8D8]
+    outline-none
+    placeholder:text-[#414141]
+  "
+/>
 
         <button
           type="submit"

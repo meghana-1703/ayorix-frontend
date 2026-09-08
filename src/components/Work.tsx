@@ -30,18 +30,17 @@ const projects: Project[] = [
     liveUrl: "https://meghana-1703.github.io/FUTURE-UIUX-01/",
   },
 
-  {
-    number: "02",
-    title: "Cloud9 Luxury Salon",
-    category: "Mobile App UI",
-    type: "UI/UX · React · Tailwind CSS",
-    description:
-      "A mobile-first interface concept created for a luxury salon, designed around a simple customer journey and an elegant visual system.",
-    context: "UI/UX Internship Project",
-    image: "/projects/mobile-app.jpeg",
-    imageClass: "max-w-[420px]",
-    liveUrl: "https://meghana-1703.github.io/FUTURE_UI-UX_2/",
-  },
+ {
+  number: "02",
+  title: "Sri Srinivasa Medical and General Store",
+  category: "Business Website",
+  type: "React · Tailwind CSS · SEO",
+  description:
+    "A modern, responsive business website created for a local medical and general store, focused on a clear digital presence, easy navigation and direct customer access.",
+  context: "Client Website Project",
+  image: "/projects/sri-srinivasa-medical.webp",
+  liveUrl: "https://sri-srinivasa-medical-store.vercel.app/",
+},
 
   {
     number: "03",

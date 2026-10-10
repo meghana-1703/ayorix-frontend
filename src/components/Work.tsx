@@ -15,11 +15,26 @@ type Project = {
   liveUrl: string;
   imageClass?: string;
   seo?: boolean;
+    featured?: boolean;
 };
 
 const projects: Project[] = [
+
   {
     number: "01",
+    title: "Government ATC Kataram",
+    category: "Educational Institution Website",
+    type: "Responsive Design · Website Development · Deployment",
+    description:
+      "A responsive website developed for Government ATC Kataram, making institute information accessible online through a clear, structured digital experience.",
+    context: "Institution Website Project",
+    image: "/projects/govt-atc-kataram.jpeg",
+    liveUrl: "https://govt-atc-kataram.vercel.app/",
+    featured: true,
+  },
+
+  {
+    number: "02",
     title: "Elegant Spaces",
     category: "Interior Design Website",
     type: "UI/UX · React · Tailwind CSS",
@@ -31,7 +46,7 @@ const projects: Project[] = [
   },
 
  {
-  number: "02",
+  number: "03",
   title: "Sri Srinivasa Medical and General Store",
   category: "Business Website",
   type: "React · Tailwind CSS · SEO",
@@ -43,7 +58,7 @@ const projects: Project[] = [
 },
 
   {
-    number: "03",
+    number: "04",
     title: "SaaS / CRM",
     category: "Product Interface",
     type: "UI/UX · Product Design",
@@ -55,7 +70,7 @@ const projects: Project[] = [
   },
 
   {
-    number: "04",
+    number: "05",
     title: "Personal Portfolio",
     category: "Full-Stack Developer Portfolio",
     type: "React · Backend · SEO",
@@ -261,9 +276,22 @@ export default function Work() {
                   <div className="w-full">
                     <div className="max-w-[500px]">
                       {/* Context */}
-                      <p className="text-[9px] uppercase tracking-[0.2em] text-[#9B6CFF]">
-                        {project.context}
-                      </p>
+                      
+{/* Context */}
+<div className="mb-6 flex flex-wrap items-center gap-3">
+  
+{project.featured && (
+  <span className="mb-3 inline-flex items-center border border-yellow-400/50 bg-yellow-400/10 px-3 py-2 text-[9px] font-medium uppercase tracking-[0.18em] text-yellow-400">
+    ★ Featured Project
+  </span>
+)}
+
+
+  <p className="text-[9px] uppercase tracking-[0.2em] text-[#9B6CFF]">
+    {project.context}
+  </p>
+</div>
+
 
                       {/* Title */}
                       <h3

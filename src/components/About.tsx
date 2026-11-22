@@ -1,400 +1,251 @@
+
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  ShieldCheck,
+  Lightbulb,
+  Target,
+} from "lucide-react";
+
+const principles = [
+  {
+    number: "01",
+    title: "Integrity",
+    description:
+      "Building lasting trust through transparency, accountability and honest business practices.",
+    icon: ShieldCheck,
+  },
+  {
+    number: "02",
+    title: "Innovation",
+    description:
+      "Embracing new ideas and evolving technology to create meaningful progress.",
+    icon: Lightbulb,
+  },
+  {
+    number: "03",
+    title: "Commitment",
+    description:
+      "Maintaining high standards, consistency and attention to detail in every undertaking.",
+    icon: Target,
+  },
+];
 
 export default function About() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-
-    if (!section) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      {
-        threshold: 0.12,
-      }
-    );
-
-    observer.observe(section);
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       id="about"
       aria-labelledby="about-heading"
-      className="relative bg-[#050505] text-white"
+      className="relative overflow-hidden bg-[#F8F8FC] text-[#171725]"
     >
-      <div className="mx-auto max-w-[1440px] px-6 py-24 sm:px-10 sm:py-28 md:px-12 lg:px-16 lg:py-32 xl:px-20">
+      <div className="mx-auto max-w-[1320px] px-6 py-24 sm:px-10 sm:py-28 md:px-12 lg:px-16 lg:py-32 xl:px-20">
 
         {/* SECTION INTRO */}
-        <div
-          className={`
-            max-w-[700px]
-            transition-all duration-700 ease-out
-            ${
-              isVisible
-                ? "translate-y-0 opacity-100"
-                : "translate-y-6 opacity-0"
-            }
-          `}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="grid gap-8 border-b border-[#DFDFE9] pb-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16 lg:pb-16"
         >
-          {/* Label */}
-          <div className="mb-7 flex items-center gap-3 sm:mb-8">
-            <span className="h-[5px] w-[5px] shrink-0 rounded-full bg-[#9B6CFF]" />
+          <div>
+            <div className="mb-7 flex items-center gap-3 sm:mb-8">
+              <span className="h-[6px] w-[6px] rounded-full bg-[#635BDB]" />
 
-            <span className="text-[9px] uppercase tracking-[0.2em] text-[#9B6CFF] sm:text-[10px]">
-              About AYORIX
-            </span>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#635BDB]">
+                About AYORIX
+              </span>
+            </div>
+
+            <h2
+              id="about-heading"
+              className="max-w-[760px] text-[clamp(2.4rem,5vw,4.3rem)] font-light leading-[1.04] tracking-[-0.055em]"
+            >
+              Building with purpose.
+              <br />
+              <span className="text-[#635BDB]">
+                Moving with innovation.
+              </span>
+            </h2>
           </div>
 
-          {/* Heading */}
-<h2
-  id="about-heading"
-  className="
-    text-[clamp(2.2rem,5vw,3.8rem)]
-    font-light
-    leading-[0.98]
-    tracking-[-0.05em]
-  "
->
-  A new freelance brand.
-  <br />
-  <span className="text-[#9B6CFF]">
-    Built with purpose.
-  </span>
-</h2>
-
-          {/* Description */}
-          <p className="mt-7 max-w-[520px] text-[16px] font-light leading-[1.85] text-[#777777] sm:mt-9 sm:text-[14px]">
-            AYORIX is built around a simple belief: good websites should feel intentional, useful and built to last.
+          <p className="max-w-[460px] text-[14px] font-medium leading-[1.9] text-[#50505F] lg:justify-self-end">
+            AYORIX Digital Solutions is a digital solutions company built
+            on the belief that meaningful technology begins with strong
+            values and a clear vision.
+            <br />
+            <br />
+            Driven by innovation and a commitment to quality, AYORIX
+            believes in creating lasting value through thoughtful
+            execution, continuous improvement and a forward-looking
+            approach to technology.
           </p>
-        </div>
+        </motion.div>
 
-        {/* ABOUT CONTENT */}
-        <div
-          className={`
-            mt-20 border-t border-white/[0.12]
-            transition-all duration-700 delay-150 ease-out
-            sm:mt-24
-            ${
-              isVisible
-                ? "translate-y-0 opacity-100"
-                : "translate-y-8 opacity-0"
-            }
-          `}
+        {/* COMPANY IDENTITY */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.65, ease: "easeOut" }}
+          className="mt-12 grid overflow-hidden border border-[#E2E1EC] bg-white lg:mt-16 lg:grid-cols-[0.85fr_1.15fr]"
         >
-          {/* 01 — WHAT AYORIX IS */}
-          <div
-            className={`
-              group grid
-              border-b border-white/[0.12]
-              py-10
-              transition-all duration-500 ease-out
-              hover:bg-white/[0.012]
-              active:bg-white/[0.018]
-              sm:py-12
-              lg:grid-cols-[120px_1fr_280px]
-              lg:gap-10
-            `}
-            style={{
-              transitionDelay: isVisible ? "250ms" : "0ms",
-            }}
-          >
-            {/* Number */}
-            <span
-              className="
-                text-[10px]
-                tracking-[0.16em]
-                text-[#555555]
-                transition-all duration-300
-                group-hover:text-[#9B6CFF]
-                group-active:text-[#9B6CFF]
-              "
-            >
-              01
-            </span>
-
-            {/* Content */}
+          <div className="flex flex-col justify-between bg-[#F0EFF8] p-7 sm:p-10 lg:p-12">
             <div>
-              <h3
-                className="
-                  text-[25px]
-                  font-light
-                  tracking-[-0.03em]
-                  text-[#D8D8D8]
-                  transition-transform duration-300
-                  group-hover:translate-x-1
-                  group-active:translate-x-1
-                  sm:text-[30px]
-                "
-              >
-                What AYORIX is
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#635BDB]">
+                Our Identity
+              </span>
+
+              <h3 className="mt-5 max-w-[420px] text-[27px] font-light leading-[1.2] tracking-[-0.04em] text-[#252532] sm:text-[32px]">
+                More than a name.
+                <br />
+                A vision built on values.
               </h3>
 
-              <p
-                className="
-                  mt-7
-                  max-w-[560px]
-                  text-[15px]
-                  font-light
-                  leading-[1.8]
-                  text-[#777777]
-                "
-              >
-               AYORIX is a premium freelance digital brand focused on creating custom websites, UI/UX experiences and modern digital solutions for businesses.
+              <p className="mt-5 max-w-[400px] text-[13px] font-medium leading-[1.9] text-[#50505F]">
+                A forward-looking digital solutions enterprise focused
+                on building credibility, encouraging innovation and
+                creating meaningful impact through technology.
               </p>
             </div>
 
-            {/* Description */}
-            <p
-              className="
-                mt-7
-                text-[15px]
-                font-light
-                leading-[1.8]
-                text-[#5F5F5F]
-                transition-colors duration-300
-                group-hover:text-[#777777]
-                group-active:text-[#777777]
-                lg:mt-1
-              "
-            >
-             Every project is designed around the business, its goals and the people it serves — with technology used where it genuinely adds value.
-            </p>
-          </div>
-
-          {/* 02 — HOW I WORK */}
-          <div
-            className="
-              group grid
-              border-b border-white/[0.12]
-              py-10
-              transition-all duration-500 ease-out
-              hover:bg-white/[0.012]
-              active:bg-white/[0.018]
-              sm:py-12
-              lg:grid-cols-[120px_1fr_280px]
-              lg:gap-10
-            "
-            style={{
-              transitionDelay: isVisible ? "400ms" : "0ms",
-            }}
-          >
-            {/* Number */}
-            <span
-              className="
-                text-[10px]
-                tracking-[0.16em]
-                text-[#555555]
-                transition-all duration-300
-                group-hover:text-[#9B6CFF]
-                group-active:text-[#9B6CFF]
-              "
-            >
-              02
-            </span>
-
-            {/* Content */}
-            <div>
-              <h3
-                className="
-                  text-[25px]
-                  font-light
-                  tracking-[-0.03em]
-                  text-[#D8D8D8]
-                  transition-transform duration-300
-                  group-hover:translate-x-1
-                  group-active:translate-x-1
-                  sm:text-[30px]
-                "
-              >
-                How I work
-              </h3>
-
-              <p
-                className="
-                  mt-7
-                  max-w-[560px]
-                  text-[15px]
-                  font-light
-                  leading-[1.8]
-                  text-[#777777]
-                "
-              >
-               Every project starts with understanding what you need and why you need it before deciding what to build.
-
-You’ll work directly with the developer throughout the process — from understanding the idea and shaping the experience to development, refinement and launch.
+            <div className="mt-10 border-l-2 border-[#635BDB] py-2 pl-5">
+              <p className="text-[13px] font-medium leading-[1.8] text-[#383847]">
+                Built on Values.
+                <br />
+                Driven by Innovation.
               </p>
             </div>
-
-            {/* Description */}
-            <p
-              className="
-                mt-7
-                text-[15px]
-                font-light
-                leading-[1.8]
-                text-[#5F5F5F]
-                transition-colors duration-300
-                group-hover:text-[#777777]
-                group-active:text-[#777777]
-                lg:mt-1
-              "
-            >
-              Clear communication. Thoughtful decisions. No unnecessary complexity.
-            </p>
           </div>
 
-          {/* 03 — THE APPROACH */}
-          <div
-            className="
-              group grid
-              border-b border-white/[0.12]
-              py-10
-              transition-all duration-500 ease-out
-              hover:bg-white/[0.012]
-              active:bg-white/[0.018]
-              sm:py-12
-              lg:grid-cols-[120px_1fr_280px]
-              lg:gap-10
-            "
-            style={{
-              transitionDelay: isVisible ? "550ms" : "0ms",
-            }}
-          >
-            {/* Number */}
-            <span
-              className="
-                text-[10px]
-                tracking-[0.16em]
-                text-[#555555]
-                transition-all duration-300
-                group-hover:text-[#9B6CFF]
-                group-active:text-[#9B6CFF]
-              "
-            >
-              03
-            </span>
+          {/* PRINCIPLES */}
+          <div className="p-7 sm:p-10 lg:p-12">
+            <div className="mb-7 flex items-center justify-between">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#635BDB]">
+                What We Stand For
+              </span>
 
-            {/* Content */}
-            <div>
-              <h3
-                className="
-                  text-[25px]
-                  font-light
-                  tracking-[-0.03em]
-                  text-[#D8D8D8]
-                  transition-transform duration-300
-                  group-hover:translate-x-1
-                  group-active:translate-x-1
-                  sm:text-[30px]
-                "
-              >
-                The approach
-              </h3>
-
-              <p
-                className="
-                  mt-7
-                  max-w-[560px]
-                  text-[15px]
-                  font-light
-                  leading-[1.8]
-                  text-[#777777]
-                "
-              >
-               I believe great digital work doesn’t need to be complicated.
-
-The goal is simple: clean design, strong development and an experience that feels right for your business and your customers.
-              </p>
+              <span className="text-[10px] tracking-[0.12em] text-[#777787]">
+                01 — 03
+              </span>
             </div>
 
-            {/* Description */}
-            <p
-              className="
-                mt-7
-                text-[15px]
-                font-light
-                leading-[1.8]
-                text-[#5F5F5F]
-                transition-colors duration-300
-                group-hover:text-[#777777]
-                group-active:text-[#777777]
-                lg:mt-1
-              "
-            >
-              Less noise. Better decisions. More intentional work.
-            </p>
-          </div>
-        </div>
+            <div className="grid gap-0 sm:grid-cols-3 sm:gap-5">
+              {principles.map((item, index) => {
+                const Icon = item.icon;
 
-        {/* BOTTOM STATEMENT */}
-        <div
-          className={`
-            mt-10
-            flex
-            items-center
-            justify-between
-            gap-6
-            sm:mt-12
-            transition-all duration-700 ease-out
-            ${
-              isVisible
-                ? "translate-y-0 opacity-100"
-                : "translate-y-5 opacity-0"
-            }
-          `}
+                return (
+                  <motion.article
+                    key={item.number}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{
+                      duration: 0.55,
+                      delay: index * 0.12,
+                      ease: "easeOut",
+                    }}
+                    className="group border-t border-[#DFDFE9] py-6 transition-colors duration-300 hover:border-[#635BDB] sm:border-t-0 sm:border-l sm:py-2 sm:pl-5"
+                  >
+                    <div className="flex items-center justify-between sm:block">
+                      <span className="text-[10px] tracking-[0.15em] text-[#777787]">
+                        {item.number}
+                      </span>
+
+                      <Icon
+                        size={20}
+                        strokeWidth={1.5}
+                        className="text-[#635BDB] transition-transform duration-300 group-hover:-translate-y-1"
+                      />
+                    </div>
+
+                    <h3 className="mt-5 text-[21px] font-light tracking-[-0.03em] text-[#292936] sm:text-[22px]">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-3 text-[13px] font-medium leading-[1.85] text-[#50505F]">
+                      {item.description}
+                    </p>
+                  </motion.article>
+                );
+              })}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* UDYAM REGISTRATION */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.65, ease: "easeOut" }}
+          className="mt-8 flex flex-col gap-6 border border-[#E1E0EB] bg-white p-6 sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:p-8 lg:p-9"
         >
-          <p className="max-w-[520px] text-[15px] font-light leading-[1.8] text-[#5F5F5F] sm:text-[14px]">
-           From the first idea to the final launch, I’ll help you build something you’re proud to put your name on.
+          <div className="flex items-start gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F0EFFB]">
+              <ShieldCheck
+                size={21}
+                strokeWidth={1.5}
+                className="text-[#635BDB]"
+              />
+            </div>
+
+            <div>
+              <span className="text-[9px] font-semibold uppercase tracking-[0.17em] text-[#635BDB]">
+                Official Registration
+              </span>
+
+              <h3 className="mt-2 text-[16px] font-medium tracking-[-0.02em] text-[#292936] sm:text-[18px]">
+                Udyam Registered Enterprise
+              </h3>
+
+              <p className="mt-2 max-w-[590px] text-[12px] font-medium leading-[1.8] text-[#50505F]">
+                Registered under the Ministry of Micro, Small and
+                Medium Enterprises (MSME), Government of India.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex w-fit items-center gap-2 rounded-full border border-[#E6E4F2] bg-[#F8F7FD] px-4 py-2 sm:shrink-0">
+            <span className="h-[6px] w-[6px] rounded-full bg-[#635BDB]" />
+            <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#454554]">
+              MSME Registered
+            </span>
+          </div>
+        </motion.div>
+
+        {/* BOTTOM BRAND STATEMENT */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="mt-12 flex flex-col gap-5 border-t border-[#DFDFE9] pt-8 sm:mt-14 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <p className="max-w-[570px] text-[13px] font-medium leading-[1.85] text-[#50505F]">
+            A clear vision, strong values and a commitment to
+            continuous progress — shaping the future of AYORIX.
           </p>
 
           <a
             href="#founder"
-            className="
-              group
-              hidden
-              shrink-0
-              items-center
-              gap-3
-              text-[10px]
-              uppercase
-              tracking-[0.12em]
-              text-[#777777]
-              transition-colors duration-300
-              hover:text-[#9B6CFF]
-              sm:inline-flex
-            "
+            className="group inline-flex w-fit shrink-0 items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#454554] transition-colors duration-300 hover:text-[#635BDB]"
           >
-            Meet the founder
+            Meet the Founder
 
             <ArrowUpRight
               size={14}
-              strokeWidth={1.3}
-              className="
-                transition-transform duration-300
-                group-hover:-translate-y-0.5
-                group-hover:translate-x-0.5
-              "
+              strokeWidth={1.5}
+              className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
             />
           </a>
-        </div>
+        </motion.div>
       </div>
 
       {/* SECTION DIVIDER */}
-      <div className="h-px w-full bg-white/[0.12]" />
+      <div className="h-px w-full bg-[#DFDFE9]" />
     </section>
   );
 }

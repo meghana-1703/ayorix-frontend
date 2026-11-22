@@ -1,286 +1,241 @@
+
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 
-const navigation = [
+const exploreLinks = [
   { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
-  { label: "AIRA", href: "#aira" },
   { label: "Process", href: "#process" },
-  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
+];
+
+const serviceLinks = [
+  { label: "Business Websites", href: "#services" },
+  { label: "Corporate Websites", href: "#services" },
+  { label: "Portfolio Websites", href: "#services" },
+  { label: "Web Applications", href: "#services" },
+  { label: "UI / UX Design", href: "#services" },
+  { label: "SEO", href: "#services" },
 ];
 
 const socials = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/company/ayorixdigitals/",
-    icon: (
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path d="M20.45 20.45h-3.56v-5.58c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.68H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM3.56 20.45h3.56V9H3.56v11.45Z" />
-      </svg>
-    ),
+    className: "text-[#0A66C2] hover:bg-[#EAF3FC] hover:border-[#0A66C2]/30",
+   icon: (
+  <svg viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true">
+    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM3.56 20.452h3.558V9H3.56v11.452z" />
+  </svg>
+),
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/ayorix_digital_solutions/?hl=en",
+    href: "https://www.instagram.com/ayorix_digital_solutions/",
+    className: "text-[#D62976] hover:bg-[#FCEEF5] hover:border-[#D62976]/30",
     icon: (
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        aria-hidden="true"
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient
+        id="instagram-gradient"
+        x1="3"
+        y1="21"
+        x2="21"
+        y2="3"
+        gradientUnits="userSpaceOnUse"
       >
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4.2" />
-        <circle
-          cx="17.4"
-          cy="6.6"
-          r="0.9"
-          fill="currentColor"
-          stroke="none"
-        />
-      </svg>
-    ),
+        <stop offset="0%" stopColor="#FEDA75" />
+        <stop offset="30%" stopColor="#FA7E1E" />
+        <stop offset="60%" stopColor="#D62976" />
+        <stop offset="85%" stopColor="#962FBF" />
+        <stop offset="100%" stopColor="#4F5BD5" />
+      </linearGradient>
+    </defs>
+
+    <rect
+      x="3"
+      y="3"
+      width="18"
+      height="18"
+      rx="5.5"
+      stroke="url(#instagram-gradient)"
+      strokeWidth="2"
+    />
+    <circle
+      cx="12"
+      cy="12"
+      r="4"
+      stroke="url(#instagram-gradient)"
+      strokeWidth="2"
+    />
+    <circle
+      cx="17.5"
+      cy="6.7"
+      r="1.2"
+      fill="#D62976"
+    />
+  </svg>
+),
   },
   {
     label: "GitHub",
     href: "https://github.com/AYORIX-Digital-Solutions",
+    className: "text-[#181717] hover:bg-[#EEEEEE] hover:border-[#181717]/30",
     icon: (
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.23 1.84 1.23 1.07 1.83 2.8 1.3 3.48.99.11-.77.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.45 11.45 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.62-2.8 5.65-5.48 5.95.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z" />
-      </svg>
-    ),
+  <svg viewBox="0 0 24 24" fill="#181717" aria-hidden="true">
+    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.729.083-.729 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.776.418-1.305.762-1.605-2.665-.304-5.467-1.334-5.467-5.93 0-1.31.467-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.5 11.5 0 0 1 6 0c2.295-1.552 3.3-1.23 3.3-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.922.435.375.825 1.102.825 2.222 0 1.605-.015 2.898-.015 3.293 0 .315.21.69.825.57A12.005 12.005 0 0 0 24 12.297c0-6.627-5.373-12-12-12" />
+  </svg>
+),
   },
 ];
 
-export default function Footer() {
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: "easeOut" as const },
+  },
+};
+
+function FooterColumn({
+  title,
+  links,
+}: {
+  title: string;
+  links: { label: string; href: string }[];
+}) {
   return (
-    <footer className="bg-[#050505] text-white">
-      {/* FOOTER CONTENT */}
-      <div className="mx-auto max-w-[1440px] px-6 py-14 sm:px-10 sm:py-16 md:px-12 lg:px-16 lg:py-18 xl:px-20">
-        <div
-          className="
-            grid
-            grid-cols-1
-            gap-10
-            md:grid-cols-[1.2fr_0.8fr]
-            lg:grid-cols-[1.2fr_1fr_0.6fr]
-            lg:gap-16
-          "
+    <motion.div variants={itemVariants}>
+     <h3 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7950D8]">
+  {title}
+</h3>
+
+      <ul className="space-y-3">
+        {links.map((link) => (
+          <li key={link.label}>
+            <a
+              href={link.href}
+              className="group relative inline-flex text-[12px] text-[#777780] transition-colors duration-300 hover:text-[#7950D8] after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-[#7950D8] after:transition-all after:duration-300 hover:after:w-full"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </motion.div>
+  );
+}
+
+export default function Footer() {
+  const shouldReduceMotion = useReducedMotion();
+
+  return (
+    <footer className="bg-white text-[#17171D]">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16 xl:px-20">
+
+        {/* Main footer */}
+        <motion.div
+          className="grid grid-cols-2 gap-x-7 gap-y-8 py-8 sm:gap-x-12 sm:py-10 md:grid-cols-[1.35fr_0.9fr_1.2fr_0.8fr] md:gap-8 lg:gap-14 lg:py-12"
+          variants={containerVariants}
+          initial={shouldReduceMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.12 }}
         >
-          {/* BRAND */}
-          <div className="flex flex-col items-start text-left">
-            {/* LOGO */}
+
+          {/* Brand */}
+          <motion.div
+            className="col-span-2 md:col-span-1"
+            variants={itemVariants}
+          >
             <a
               href="#home"
               aria-label="AYORIX Home"
-              className="inline-flex -translate-x-[4px] sm:-translate-x-[6px]"
+              className="mb-3 inline-flex"
             >
-              <Image
-                src="/projects/ayorix-logo.svg"
-                alt="AYORIX Logo"
-                width={140}
-                height={38}
-                className="-ml-[16px] h-auto w-[115px] object-contain sm:-ml-[6px] sm:w-[125px]"
-              />
+              <motion.div
+                whileHover={shouldReduceMotion ? undefined : { scale: 1.045 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+              >
+                <Image
+                  src="/projects/ayorix-logo.jpeg"
+                  alt="AYORIX Digital Solutions"
+                  width={150}
+                  height={55}
+                  className="h-auto w-[140px] object-contain sm:w-[155px]"
+                />
+              </motion.div>
             </a>
 
-            {/* BRAND NAME */}
-            <p
-              className="
-                mt-2
-                text-[22px]
-                font-medium
-                tracking-[-0.045em]
-                text-white
-                sm:text-[24px]
-              "
-            >
-              AYORIX
+            <p className="max-w-[250px] text-[12px] leading-[1.8] text-[#777780]">
+              Building thoughtful digital experiences and websites
+              that help businesses grow online.
             </p>
+          </motion.div>
 
-            {/* TAGLINE */}
-            <p
-              className="
-                mt-0.5
-                text-[9px]
-                font-light
-                uppercase
-                leading-[1.5]
-                tracking-[0.16em]
-                text-white/35
-                sm:text-[10px]
-              "
-            >
-              Built on Values. Driven by Innovation.
-            </p>
-          </div>
+          {/* Explore */}
+          <FooterColumn title="Explore" links={exploreLinks} />
 
-          <div className="grid grid-cols-2 gap-8 md:contents"></div>
+          {/* Services */}
+          <FooterColumn title="Services" links={serviceLinks} />
 
-          {/* NAVIGATION */}
-          <div>
-            <p
-              className="
-                text-[10px]
-                font-medium
-                uppercase
-                tracking-[0.22em]
-                text-[#555555]
-                sm:text-[11px]
-              "
-            >
-              Navigate
-            </p>
+          {/* Social */}
+          <motion.div
+            className="col-span-2 md:col-span-1"
+            variants={itemVariants}
+          >
+            <h3 className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#7950D8]">
+              Connect With Us
+            </h3>
 
-            <nav className="mt-4 flex flex-col items-start gap-3">
-              {navigation.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="
-                    group
-                    relative
-                    inline-flex
-                    items-center
-                    text-[14px]
-                    font-light
-                    tracking-[0.01em]
-                    text-[#707070]
-                    transition-all
-                    duration-300
-                    hover:translate-x-[2px]
-                    hover:text-white
-                    sm:text-[16px]
-                  "
-                >
-                  {item.label}
-
-                  <span
-                    className="
-                      absolute
-                      -bottom-0.5
-                      left-0
-                      h-px
-                      w-0
-                      bg-[#9B6CFF]
-                      transition-all
-                      duration-300
-                      group-hover:w-full
-                    "
-                  />
-                </a>
-              ))}
-            </nav>
-          </div>
-
-          {/* SOCIAL */}
-          <div>
-            <p
-              className="
-                text-[10px]
-                font-medium
-                uppercase
-                tracking-[0.22em]
-                text-[#555555]
-                sm:text-[11px]
-              "
-            >
-              Connect
-            </p>
-
-            <div className="mt-4 flex flex-col items-start gap-2.5">
+            <div className="flex items-center gap-3">
               {socials.map((social) => (
-                <a
+                <motion.a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="
-                    group
-                    inline-flex
-                    items-center
-                    gap-2.5
-                    text-[14px]
-                    font-light
-                    tracking-[0.01em]
-                    text-[#707070]
-                    transition-all
-                    duration-300
-                    hover:translate-x-[2px]
-                    hover:text-white
-                    sm:text-[16px]
-                  "
+                  aria-label={`AYORIX on ${social.label}`}
+                  title={social.label}
+                  whileHover={shouldReduceMotion ? undefined : {
+                    y: -4,
+                    scale: 1.08,
+                  }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
+                  transition={{ duration: 0.22, ease: "easeOut" }}
+                  className={`flex h-9 w-9 items-center justify-center rounded-full border border-[#E9E9EF] transition-colors duration-300 ${social.className}`}
                 >
-                  <span
-                    className="
-                      text-[#555555]
-                      transition-all
-                      duration-300
-                      group-hover:text-[#9B6CFF]
-                    "
-                  >
-                    {social.icon}
-                  </span>
-
-                  <span>{social.label}</span>
-
-                  <ArrowUpRight
-                    size={11}
-                    strokeWidth={1.2}
-                    className="
-                      ml-0.5
-                      text-[#444444]
-                      transition-all
-                      duration-300
-                      group-hover:-translate-y-0.5
-                      group-hover:translate-x-0.5
-                      group-hover:text-[#9B6CFF]
-                    "
-                  />
-                </a>
+                  <span className="h-4 w-4">{social.icon}</span>
+                </motion.a>
               ))}
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
-        {/* COPYRIGHT */}
-        <div className="mt-10 sm:mt-12">
-          <p
-            className="
-              text-[8px]
-              font-light
-              uppercase
-              tracking-[0.18em]
-              text-[#444444]
-              sm:text-[9px]
-            "
-          >
-            © 2026 AYORIX Digital Solutions
+        {/* Copyright */}
+        <div className="border-t border-[#EAEAF0] pt-5 pb-24 md:pb-6">
+          <p className="text-center text-[10px] leading-relaxed tracking-[0.02em] text-[#85858E] sm:text-[11px]">
+            © {new Date().getFullYear()} AYORIX Digital Solutions. All rights reserved.
           </p>
         </div>
       </div>
-
-      {/* FULL-WIDTH BOTTOM DIVIDER */}
-      <div className="h-px w-full bg-white/[0.12]" />
     </footer>
   );
 }

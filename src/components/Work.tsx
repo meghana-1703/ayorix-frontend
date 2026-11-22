@@ -1,96 +1,56 @@
+
 "use client";
 
-import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 
-type Project = {
-  number: string;
-  title: string;
-  category: string;
-  type: string;
-  description: string;
-  context: string;
-  image: string;
-  liveUrl: string;
-  imageClass?: string;
-  seo?: boolean;
-    featured?: boolean;
-};
-
-const projects: Project[] = [
-
+const projects = [
   {
-    number: "01",
     title: "Government ATC Kataram",
-    category: "Educational Institution Website",
-    type: "Responsive Design · Website Development · Deployment",
+    category: "Education & Institutions",
     description:
-      "A responsive website developed for Government ATC Kataram, making institute information accessible online through a clear, structured digital experience.",
-    context: "Institution Website Project",
+      "A professional institutional website designed to make essential information accessible through a clear and responsive experience.",
+    technologies: ["Website Development", "Responsive Design", "Deployment"],
     image: "/projects/govt-atc-kataram.jpeg",
-    liveUrl: "https://govt-atc-kataram.vercel.app/",
-    featured: true,
+    url: "https://govt-atc-kataram.vercel.app/",
   },
-
   {
-    number: "02",
-    title: "Elegant Spaces",
-    category: "Interior Design Website",
-    type: "UI/UX · React · Tailwind CSS",
+    title: "Sri Srinivasa Medical & General Store",
+    category: "Healthcare Retail",
     description:
-      "A refined website experience created for an interior design business, focusing on visual hierarchy, clean navigation and a premium digital presence.",
-    context: "UI/UX Internship Project",
-    image: "/projects/elegant-spaces.webp",
-    liveUrl: "https://meghana-1703.github.io/FUTURE-UIUX-01/",
+      "A digital presence for a local medical store, designed around accessible information, easy navigation and customer enquiries.",
+    technologies: ["React", "Tailwind CSS", "SEO"],
+    image: "/projects/sri-srinivasa-medical.webp",
+    url: "https://sri-srinivasa-medical-store.vercel.app/",
   },
-
- {
-  number: "03",
-  title: "Sri Srinivasa Medical and General Store",
-  category: "Business Website",
-  type: "React · Tailwind CSS · SEO",
-  description:
-    "A modern, responsive business website created for a local medical and general store, focused on a clear digital presence, easy navigation and direct customer access.",
-  context: "Client Website Project",
-  image: "/projects/sri-srinivasa-medical.webp",
-  liveUrl: "https://sri-srinivasa-medical-store.vercel.app/",
-},
-
   {
-    number: "04",
-    title: "SaaS / CRM",
-    category: "Product Interface",
-    type: "UI/UX · Product Design",
+    title: "Sri Hanuman Enterprises",
+    category: "Business Website",
     description:
-      "A structured SaaS and CRM interface designed around dashboards, workflows and business operations, with emphasis on usability and information hierarchy.",
-    context: "Product Design Project",
-    image: "/projects/saas-crm.webp",
-    liveUrl: "http://future-ui-ux-3.vercel.app",
+      "A business website developed to present company information and establish a professional online presence.",
+    technologies: ["Website Development", "Responsive Design", "SEO"],
+    image: "/projects/enterprices.png",
+    url: "https://sree-hanuman-enterprises.vercel.app/",
   },
-
   {
-    number: "05",
-    title: "Personal Portfolio",
-    category: "Full-Stack Developer Portfolio",
-    type: "React · Backend · SEO",
+    title: "Meghana's Personal Portfolio",
+    category: "Personal Portfolio",
     description:
-      "A full-stack developer portfolio built to showcase technical work while establishing a strong organic search presence.",
-    context: "Full-Stack Project",
+      "A portfolio showcasing development capabilities, selected projects and professional work in a responsive digital format.",
+    technologies: ["React", "Full-Stack", "SEO"],
     image: "/projects/portfolio.webp",
-    liveUrl: "http://meghana-portfolio-virid.vercel.app",
-    seo: true,
+    url: "https://meghana-portfolio-virid.vercel.app/",
   },
 ];
 
 export default function Work() {
-  const sectionRef = useRef<HTMLElement | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const section = sectionRef.current;
-
-    if (!section) return;
+    const element = sectionRef.current;
+    if (!element) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -99,12 +59,10 @@ export default function Work() {
           observer.disconnect();
         }
       },
-      {
-        threshold: 0.08,
-      }
+      { threshold: 0.08 }
     );
 
-    observer.observe(section);
+    observer.observe(element);
 
     return () => observer.disconnect();
   }, []);
@@ -113,424 +71,147 @@ export default function Work() {
     <section
       ref={sectionRef}
       id="work"
-
-      className="relative overflow-hidden bg-[#050505] text-white"
+      aria-labelledby="work-heading"
+      className="relative overflow-hidden bg-[#F1F2F7] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28 xl:px-16"
     >
-      <div className="mx-auto max-w-[1440px] px-6 py-24 sm:px-10 sm:py-28 md:px-12 lg:px-16 lg:py-32 xl:px-20">
-        {/* =========================
-            SECTION INTRO
-        ========================== */}
+      <div className="mx-auto max-w-[1320px]">
 
+        {/* SECTION HEADING */}
         <div
-          className={`max-w-[760px] transition-all duration-700 ease-out ${
+          className={`mb-10 grid gap-5 transition-all duration-700 sm:mb-12 lg:grid-cols-[1fr_340px] lg:items-end lg:gap-12 xl:mb-14 ${
             visible
               ? "translate-y-0 opacity-100"
-              : "translate-y-6 opacity-0"
+              : "translate-y-5 opacity-0"
           }`}
         >
-          <div className="mb-7 flex items-center gap-3">
-            <span className="h-[5px] w-[5px] rounded-full bg-[#9B6CFF]" />
+          <div>
+            <div className="mb-3 flex items-center gap-3 sm:mb-4">
+              <span className="h-[6px] w-[6px] rounded-full bg-[#635BDB]" />
 
-            <span className="text-[9px] uppercase tracking-[0.22em] text-[#9B6CFF] sm:text-[10px]">
-              Selected Work
-            </span>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#635BDB]">
+                Our Portfolio
+              </span>
+            </div>
+
+            <h2
+              id="work-heading"
+              className="max-w-[700px] text-[clamp(2.4rem,5vw,4.3rem)] font-light leading-[1.02] tracking-[-0.055em] text-[#111827]"
+            >
+              Our Selected Work
+            </h2>
           </div>
 
-
-
-          <h2
-            className="
-              text-[clamp(2.2rem,5vw,3.8rem)]
-              font-light
-              leading-[0.98]
-              tracking-[-0.055em]
-            "
-          >
-            A few things I&apos;ve{" "}
-            <span className="text-[#9B6CFF]">built.</span>
-          </h2>
-
-          <p className="mt-7 max-w-[550px] text-[14px] font-light leading-[1.9] text-[#777] sm:mt-8 sm:text-[15px]">
-            A collection of interfaces, websites and full-stack
-            experiences created across different projects and
-            challenges.
+          <p className="max-w-[340px] text-[13px] leading-6 text-[#777783] lg:justify-self-end">
+            A closer look at digital experiences created with thoughtful
+            design and development.
           </p>
         </div>
 
-        {/* =========================
-            PROJECT LIST
-        ========================== */}
+        {/* PROJECT GRID */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:gap-7 xl:gap-8">
+          {projects.map((project, index) => (
+            <article
+              key={project.title}
+              style={{ transitionDelay: `${index * 100}ms` }}
+              className={`group min-w-0 overflow-hidden rounded-2xl border border-[#E5E5EC] bg-white p-3.5 transition-all duration-700 ease-out hover:-translate-y-1 hover:border-[#C9C4F0] hover:shadow-[0_14px_35px_rgba(30,30,60,0.07)] sm:p-4 lg:p-[18px] ${
+                visible
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-7 opacity-0"
+              }`}
+            >
+              {/* PROJECT IMAGE */}
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#E9E9EF]">
+                <Image
+                  src={project.image}
+                  alt={`${project.title} website preview`}
+                  fill
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 620px"
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                />
 
-        <div className="mt-20 sm:mt-24">
-          {projects.map((project, index) => {
-            const reverse = index % 2 !== 0;
+                <div className="pointer-events-none absolute inset-0 bg-black/[0.02] transition-colors duration-300 group-hover:bg-black/[0.06]" />
 
-            return (
-              <article
-                key={project.number}
-                className={`group border-t border-white/[0.10] py-12 transition-all duration-700 ease-out sm:py-16 lg:py-20 ${
-                  visible
-                    ? "translate-y-0 opacity-100"
-                    : "translate-y-8 opacity-0"
-                }`}
-                style={{
-                  transitionDelay: `${index * 130}ms`,
-                }}
-              >
-                <div
-                  className={`
-                    grid
-                    items-center
-                    gap-10
-                   lg:grid-cols-[minmax(0,0.95fr)_minmax(0,0.85fr)]
-                    lg:gap-14
-                    xl:gap-20
-                    ${reverse ? "lg:[&>*:first-child]:order-2" : ""}
-                  `}
-                >
-                  {/* =========================
-                      IMAGE
-                  ========================== */}
+                <span className="absolute bottom-3 left-3 rounded-full border border-white/50 bg-white/90 px-3 py-1 text-[10px] text-[#454550] backdrop-blur-sm">
+                  0{index + 1}
+                </span>
+              </div>
 
-                  <div className="w-full">
-                    <div
-                      className="
-  relative
-  mx-auto
-  w-full
-  overflow-hidden
-  border
-  border-white/[0.10]
-  bg-[#0A0A0A]
-  transition-all
-  duration-700
-  ease-out
-  group-hover:border-white/[0.18]
-"
-                        
-                      
-                    >
-                      <Image
-                        src={project.image}
-                        alt={`${project.title} project preview`}
-                        width={1200}
-                        height={800}
-                        className="
-  block
-  h-auto
-  w-full
-  transition-all
-  duration-700
-  ease-[cubic-bezier(0.22,1,0.36,1)]
-  group-hover:scale-[1.015]
-"
-                      />
+              {/* PROJECT INFORMATION */}
+              <div className="px-1.5 pb-1 pt-4 sm:px-2 sm:pt-5">
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <span className="text-[11px] tracking-[0.04em] text-[#777783]">
+                    {project.category}
+                  </span>
 
-                      {/* Subtle overlay */}
-                      <div
-                        className="
-                          pointer-events-none
-                          absolute
-                          inset-0
-                          bg-black/[0.02]
-                          transition-colors
-                          duration-500
-                          group-hover:bg-black/[0.06]
-                        "
-                      />
-
-                      {/* Project number */}
-                      <div
-                        className="
-                          absolute
-                          left-4
-                          top-4
-                          border
-                          border-white/[0.15]
-                          bg-[#050505]/80
-                          px-3
-                          py-2
-                          backdrop-blur-sm
-                        "
-                      >
-                        <span className="
-  text-[9px]
-  tracking-[0.18em]
-  text-[#9B6CFF]
-  transition-all
-  duration-500
-  group-hover:tracking-[0.28em]
-">
-                          {project.number}
-                        </span>
-                      </div>
-
-                     
-                    </div>
-                  </div>
-
-                  {/* =========================
-                      CONTENT
-                  ========================== */}
-
-                  <div className="w-full">
-                    <div className="max-w-[500px]">
-                      {/* Context */}
-                      
-{/* Context */}
-<div className="mb-6 flex flex-wrap items-center gap-3">
-  
-{project.featured && (
-  <span className="mb-3 inline-flex items-center border border-yellow-400/50 bg-yellow-400/10 px-3 py-2 text-[9px] font-medium uppercase tracking-[0.18em] text-yellow-400">
-    ★ Featured Project
-  </span>
-)}
-
-
-  <p className="text-[9px] uppercase tracking-[0.2em] text-[#9B6CFF]">
-    {project.context}
-  </p>
-</div>
-
-
-                      {/* Title */}
-                      <h3
-                        className="
-                          mt-4
-                          text-[30px]
-                          font-light
-                          leading-[1.05]
-                          tracking-[-0.045em]
-                          text-[#D8D8D8]
-                          transition-transform
-                          duration-300
-                          group-hover:translate-x-1
-                          sm:text-[38px]
-                        "
-                      >
-                        {project.title}
-                      </h3>
-
-                      {/* Category */}
-                      <p className="mt-4 text-[10px] uppercase tracking-[0.15em] text-[#555]">
-                        {project.category}
-                      </p>
-
-                      {/* Description */}
-                     <p className="mt-7 max-w-[520px] text-[14px] font-light leading-[1.95] text-[#858585] sm:text-[15px]">
-  {project.description}
-</p>
-
-{project.title === "Cloud9 Luxury Salon" && (
-  <div className="mt-8 grid max-w-[520px] grid-cols-2 gap-x-8 gap-y-6 border-y border-white/[0.10] py-7">
-    <div>
-      <p className="text-[10px] uppercase tracking-[0.16em] text-[#9B6CFF]">
-        Mobile First
-      </p>
-      <p className="mt-2 text-[12px] leading-[1.7] text-[#666]">
-        Designed around a focused mobile customer journey.
-      </p>
-    </div>
-
-    <div>
-      <p className="text-[10px] uppercase tracking-[0.16em] text-[#9B6CFF]">
-        Luxury UI
-      </p>
-      <p className="mt-2 text-[12px] leading-[1.7] text-[#666]">
-        Premium visual language with a refined interface system.
-      </p>
-    </div>
-
-    <div>
-      <p className="text-[10px] uppercase tracking-[0.16em] text-[#9B6CFF]">
-        Easy Booking
-      </p>
-      <p className="mt-2 text-[12px] leading-[1.7] text-[#666]">
-        Simple appointment discovery and booking experience.
-      </p>
-    </div>
-
-    <div>
-      <p className="text-[10px] uppercase tracking-[0.16em] text-[#9B6CFF]">
-        UX Focus
-      </p>
-      <p className="mt-2 text-[12px] leading-[1.7] text-[#666]">
-        Clear hierarchy built for effortless navigation.
-      </p>
-    </div>
-  </div>
-)}
-
-                      {/* Technologies */}
-                      <div className="mt-7 flex flex-wrap gap-2">
-                        {project.type.split(" · ").map((technology) => (
-                          <span
-                            key={technology}
-                            className="
-                              border
-                              border-white/[0.10]
-                              px-3
-                              py-2
-                              text-[8px]
-                              uppercase
-                              tracking-[0.12em]
-                              text-[#666]
-                              transition-all
-                              duration-300
-                              group-hover:border-[#9B6CFF]/30
-                              group-hover:text-[#888]
-                            "
-                          >
-                            {technology}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* =========================
-                          SEO RESULTS
-                      ========================== */}
-
-                      {project.seo && (
-                        <div className="mt-8 grid max-w-[450px] grid-cols-2 gap-3">
-                          <div className="border border-white/[0.10] p-4 transition-all duration-300 hover:border-[#9B6CFF]/40">
-                            <p className="text-[8px] uppercase tracking-[0.15em] text-[#555]">
-                              Google · React
-                            </p>
-
-                            <div className="mt-2 flex items-baseline gap-2">
-                              <span className="text-[26px] font-light tracking-[-0.04em] text-[#D8D8D8]">
-                                #1
-                              </span>
-
-                              <span className="text-[9px] text-[#666]">
-                                ranking
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className="border border-white/[0.10] p-4 transition-all duration-300 hover:border-[#9B6CFF]/40">
-                            <p className="text-[8px] uppercase tracking-[0.15em] text-[#555]">
-                              Google · Developer
-                            </p>
-
-                            <div className="mt-2 flex items-baseline gap-2">
-                              <span className="text-[26px] font-light tracking-[-0.04em] text-[#D8D8D8]">
-                                #2
-                              </span>
-
-                              <span className="text-[9px] text-[#666]">
-                                ranking
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* =========================
-                          LIVE PROJECT
-                      ========================== */}
-
-                      <div className="mt-8">
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="
-                            inline-flex
-                            items-center
-                            gap-3
-                            border-b
-                            border-white/[0.15]
-                            pb-2
-                            text-[9px]
-                            uppercase
-                            tracking-[0.17em]
-                            text-[#999]
-                            transition-all
-                            duration-300
-                            hover:border-[#9B6CFF]
-                            hover:text-[#9B6CFF]
-                          "
-                        >
-                          View Live Project
-
-                          <ArrowUpRight
-                            size={12}
-                            strokeWidth={1.3}
-                            className="
-                              transition-transform
-                              duration-300
-                              group-hover:translate-x-1
-                              group-hover:-translate-y-1
-                            "
-                          />
-                        </a>
-                      </div>
-                    </div>
-                  </div>
+                  <span className="h-px w-7 shrink-0 bg-[#DAD8E8]" />
                 </div>
-              </article>
-            );
-          })}
+
+                <h3 className="text-[17px] font-normal leading-snug tracking-[-0.025em] text-[#25252D] sm:text-[18px] lg:text-[19px]">
+                  {project.title}
+                </h3>
+
+                <p className="mt-2 max-w-[560px] text-[12px] leading-[1.8] text-[#777783] sm:text-[13px]">
+                  {project.description}
+                </p>
+
+                {/* TECHNOLOGIES */}
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {project.technologies.map((technology) => (
+                    <span
+                      key={technology}
+                      className="rounded-md bg-[#F4F4F7] px-2.5 py-1.5 text-[10px] text-[#666671] transition-colors duration-300 group-hover:bg-[#F0EFFB]"
+                    >
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+
+                {/* CARD FOOTER */}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#EEEEF2] pt-3">
+                  <span className="text-[10px] text-[#9999A2]">
+                    {index === 3
+                      ? "Personal Project"
+                      : "AYORIX Client Project"}
+                  </span>
+
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${project.title} live website`}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#635BDB] px-4 py-2 text-[11px] text-white transition-all duration-300 hover:bg-[#5148B8] hover:shadow-[0_4px_12px_rgba(99,91,219,0.2)]"
+                  >
+                    Live Website
+
+                    <ArrowUpRight
+                      size={14}
+                      strokeWidth={1.6}
+                      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
 
-        {/* =========================
-            SECTION FOOTER
-        ========================== */}
-
+        {/* BOTTOM CTA */}
         <div
-          className={`
-            border-t
-            border-white/[0.10]
-            pt-8
-            transition-all
-            duration-700
-            ${
-              visible
-                ? "translate-y-0 opacity-100"
-                : "translate-y-5 opacity-0"
-            }
-          `}
+          className={`mt-10 flex justify-center transition-all duration-700 delay-300 sm:mt-12 ${
+            visible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-4 opacity-0"
+          }`}
         >
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-[500px] text-[12px] font-light leading-[1.8] text-[#555]">
-              Different projects, different challenges — one
-              consistent focus on thoughtful digital experiences.
-            </p>
-
-            <a
-              href="#contact"
-              className="
-                inline-flex
-                w-fit
-                items-center
-                gap-2
-                border
-                border-white/[0.12]
-                px-4
-                py-3
-                text-[9px]
-                uppercase
-                tracking-[0.15em]
-                text-[#D8D8D8]
-                transition-all
-                duration-300
-                hover:border-[#9B6CFF]
-                hover:text-[#9B6CFF]
-              "
-            >
-              Start a Project
-
-              <ArrowUpRight
-                size={13}
-                strokeWidth={1.3}
-              />
-            </a>
-          </div>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 rounded-full border border-[#D9D8E2] px-5 py-2.5 text-[12px] !text-[#454550] transition-all duration-300 hover:border-[#635BDB] hover:bg-white hover:!text-[#5148B8]"
+          >
+            Have a project in mind?
+            <ExternalLink size={13} strokeWidth={1.5} />
+          </a>
         </div>
       </div>
-      <div className="h-px w-full bg-white/[0.12]" />
-     
     </section>
   );
 }

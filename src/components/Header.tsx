@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -7,9 +8,9 @@ const navigation = [
   { label: "Home", href: "#home" },
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
-
   { label: "Process", href: "#process" },
   { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Header() {
@@ -19,7 +20,7 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 20);
 
       const sections = navigation
         .map((item) => item.href.replace("#", ""))
@@ -29,12 +30,9 @@ export default function Header() {
 
       for (const id of sections) {
         const element = document.getElementById(id);
-
         if (!element) continue;
 
-        const rect = element.getBoundingClientRect();
-
-        if (rect.top <= 180) {
+        if (element.getBoundingClientRect().top <= 180) {
           current = id;
         }
       }
@@ -58,38 +56,34 @@ export default function Header() {
   };
 
   return (
-   <header
-  className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-    scrolled
-      ? "bg-[#050505]/90 py-3 backdrop-blur-xl"
-      : "bg-transparent py-5"
-  }`}
->
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-        <div
-  className={`flex items-center justify-between border-b border-[var(--border)] transition-all duration-300 ${
-    scrolled ? "pb-3" : "pb-5"
-  }`}
->
-          {/* Brand */}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 bg-white transition-all duration-300 ${
+        scrolled
+          ? "shadow-[0_4px_24px_rgba(15,23,42,0.08)]"
+          : "shadow-none"
+      }`}
+    >
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-10">
+        <div className="flex min-h-[78px] items-center justify-between border-b border-slate-100">
+
+          {/* AYORIX Logo */}
           <a
             href="#home"
             aria-label="AYORIX Home"
-            className="flex shrink-0 flex-col"
+            onClick={handleNavigation}
+            className="flex shrink-0 items-center"
           >
-            <span className="text-[18px] font-semibold leading-none tracking-[-0.04em] text-[var(--foreground)]">
-              AYORIX
-            </span>
-
-            <span className="mt-1 text-[9px] uppercase tracking-[0.18em] text-[var(--muted)]">
-              Digital Solutions
-            </span>
+           <img
+  src="/projects/ayorix-logo.jpeg"
+  alt="AYORIX"
+  className="h-[62px] w-auto max-w-[230px] object-contain"
+/>
           </a>
 
           {/* Desktop Navigation */}
           <nav
             aria-label="Main navigation"
-            className="hidden items-center gap-7 lg:flex"
+            className="hidden items-center gap-8 lg:flex"
           >
             {navigation.map((item) => {
               const sectionId = item.href.replace("#", "");
@@ -100,22 +94,21 @@ export default function Header() {
                   key={item.label}
                   href={item.href}
                   onClick={handleNavigation}
-                  className={`group relative flex items-center gap-1.5 py-2 text-[11px] uppercase tracking-[0.11em] transition-colors duration-200 ${
+                  className={`group relative py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors duration-200 ${
                     isActive
-                      ? "text-[var(--foreground)]"
-                      : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                      ? "!text-[#635BDB]"
+                      : "!text-slate-700 hover:!text-[#635BDB]"
                   }`}
                 >
                   {item.label}
 
-                  {/* Active indicator */}
-                 <span
-  className={`absolute bottom-0 left-0 h-px bg-[#9B6CFF] transition-all duration-200 ${
-    isActive
-      ? "w-full"
-      : "w-0 group-hover:w-0"
-  }`}
-/>
+                  <span
+                    className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-[#9B6CFF] transition-all duration-300 ${
+                      isActive
+                        ? "w-full"
+                        : "w-0 group-hover:w-full"
+                    }`}
+                  />
                 </a>
               );
             })}
@@ -124,70 +117,63 @@ export default function Header() {
           {/* Desktop CTA */}
           <a
             href="#contact"
-            className="hidden items-center gap-2 border border-[var(--border)] px-4 py-2.5 text-[10px] uppercase tracking-[0.12em] text-[var(--foreground)] transition-all duration-200 hover:border-[#9B6CFF] hover:text-[#9B6CFF] lg:flex"
+            className="hidden items-center gap-2 rounded-md bg-[#635BDB] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-white transition-all duration-300 hover:bg-[#5149C6] hover:shadow-lg hover:shadow-indigo-200/60 lg:flex"
           >
             Start a Project
-
-            <ArrowUpRight
-              size={14}
-              strokeWidth={1.4}
-            />
+            <ArrowUpRight size={15} strokeWidth={1.7} />
           </a>
 
           {/* Mobile Menu Button */}
           <button
             type="button"
-            aria-label={
-              menuOpen
-                ? "Close navigation"
-                : "Open navigation"
-            }
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((value) => !value)}
-            className="flex items-center justify-center border border-[var(--border)] p-2.5 text-[var(--foreground)] transition-colors duration-200 hover:border-[#9B6CFF] hover:text-[#9B6CFF] lg:hidden"
+            className="flex items-center justify-center rounded-md border border-slate-200 p-2.5 text-slate-800 transition-all duration-200 hover:border-[#9B6CFF] hover:text-[#635BDB] lg:hidden"
           >
             {menuOpen ? (
-              <X size={17} strokeWidth={1.4} />
+              <X size={20} strokeWidth={1.7} />
             ) : (
-              <Menu size={17} strokeWidth={1.4} />
+              <Menu size={20} strokeWidth={1.7} />
             )}
           </button>
         </div>
 
         {/* Mobile Navigation */}
-        {menuOpen && (
-          <div className="border-b border-[var(--border)] bg-[var(--background)] lg:hidden">
+        <div
+          className={`grid overflow-hidden transition-all duration-300 ease-in-out lg:hidden ${
+            menuOpen
+              ? "grid-rows-[1fr] opacity-100"
+              : "grid-rows-[0fr] opacity-0"
+          }`}
+        >
+          <div className="min-h-0">
             <nav
               aria-label="Mobile navigation"
-              className="flex flex-col py-4"
+              className="flex flex-col bg-white pb-5"
             >
               {navigation.map((item) => {
                 const sectionId = item.href.replace("#", "");
-                const isActive =
-                  activeSection === sectionId;
+                const isActive = activeSection === sectionId;
 
                 return (
                   <a
                     key={item.label}
                     href={item.href}
                     onClick={handleNavigation}
-                    className={`flex items-center justify-between border-b border-[var(--border)] py-4 text-[12px] uppercase tracking-[0.12em] transition-colors duration-200 ${
-  isActive
-    ? "text-[#9B6CFF]"
-    : "text-[var(--muted)] hover:text-[#9B6CFF]"
-}`}
+                    className={`flex items-center justify-between border-b border-slate-100 py-4 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors duration-200 ${
+                      isActive
+                        ? "!text-[#635BDB]"
+                        : "!text-slate-700 hover:!text-[#635BDB]"
+                    }`}
                   >
-                    <span className="flex items-center gap-2">
-                      {item.label}
-
-  
-                    </span>
+                    {item.label}
 
                     {isActive && (
-  <span className="text-[9px] uppercase tracking-[0.1em] text-[#9B6CFF]">
-    Current
-  </span>
-)}
+                      <span className="text-[9px] font-semibold uppercase tracking-wider text-[#9B6CFF]">
+                        Current
+                      </span>
+                    )}
                   </a>
                 );
               })}
@@ -195,18 +181,14 @@ export default function Header() {
               <a
                 href="#contact"
                 onClick={handleNavigation}
-                className="mt-5 flex items-center justify-between border border-[var(--border)] px-4 py-3 text-[10px] uppercase tracking-[0.12em] text-[var(--foreground)] transition-colors duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="mt-5 flex items-center justify-between rounded-md bg-[#635BDB] px-5 py-3.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white transition-colors duration-200 hover:bg-[#5149C6]"
               >
                 Start a Project
-
-                <ArrowUpRight
-                  size={14}
-                  strokeWidth={1.4}
-                />
+                <ArrowUpRight size={15} strokeWidth={1.7} />
               </a>
             </nav>
           </div>
-        )}
+        </div>
       </div>
     </header>
   );

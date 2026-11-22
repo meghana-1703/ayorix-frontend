@@ -1,386 +1,259 @@
+
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import {
+  ArrowUpRight,
+  Mail,
+  Phone,
+  MessageCircle,
+  Clock3,
+} from "lucide-react";
+
+const whatsappMessage =
+  "Hello AYORIX Digital Solutions! I'm interested in your services and would like to discuss a project. Please share more details.";
+
+const whatsappLink = `https://wa.me/917671881782?text=${encodeURIComponent(
+  whatsappMessage
+)}`;
 
 export default function Contact() {
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative bg-[#050505] text-white"
+      className="relative overflow-hidden bg-[#050505] text-white"
     >
-      <div className="mx-auto max-w-[1440px] px-6 py-24 sm:px-10 sm:py-28 md:px-12 lg:px-16 lg:py-32 xl:px-20">
+      <div className="mx-auto max-w-[1440px] px-6 py-20 sm:px-10 sm:py-24 md:px-12 lg:px-16 lg:py-28 xl:px-20">
 
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-24">
+        {/* TOP LABEL */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="flex items-center justify-between border-b border-white/[0.12] pb-5"
+        >
+          <div className="flex items-center gap-3">
+            <span className="h-[5px] w-[5px] rounded-full bg-[#9B6CFF]" />
+            <span className="text-[9px] uppercase tracking-[0.22em] text-[#A78BFA] sm:text-[10px]">
+              Get In Touch
+            </span>
+          </div>
 
-          {/* LEFT — MAIN CONTENT */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+          <span className="text-[9px] uppercase tracking-[0.16em] text-[#55555D]">
+            AYORIX Digital Solutions
+          </span>
+        </motion.div>
+
+        {/* MAIN EDITORIAL CONTENT */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-70px" }}
+          transition={{ duration: 0.75, ease: "easeOut" }}
+          className="mx-auto max-w-[900px] py-10 text-center sm:py-14 lg:py-18"
+        >
+          <h2
+            id="contact-heading"
+            className="
+              mx-auto
+              max-w-[850px]
+              text-[clamp(2rem,4.5vw,4.4rem)]
+              font-light
+              leading-[1.12]
+              tracking-[-0.055em]
+            "
           >
-            {/* LABEL */}
-            <div className="mb-7 flex items-center gap-3 sm:mb-8">
-              <span className="h-[5px] w-[5px] shrink-0 rounded-full bg-[#9B6CFF]" />
+            <span className="block">
+              Your next big idea
+            </span>
 
-              <span className="text-[9px] uppercase tracking-[0.2em] text-[#9B6CFF] sm:text-[10px]">
-                Get In Touch
+            <span className="mt-1 block">
+              deserves a{" "}
+              <span className="text-[#9B6CFF]">
+                digital presence.
               </span>
+            </span>
+          </h2>
+
+          <p className="mx-auto mt-7 max-w-[540px] text-[13px] font-light leading-[1.9] text-[#85858D] sm:mt-8 sm:text-[14px]">
+            Looking to establish your business online or take
+            your digital presence further? Tell us what you
+            have in mind. Let's find the right way forward.
+          </p>
+
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="
+              group mt-8 inline-flex items-center gap-4
+              bg-[#9B6CFF] px-6 py-3.5
+              text-[9px] uppercase tracking-[0.14em]
+              text-white transition-all duration-300
+              hover:bg-[#8756ED]
+              sm:mt-9 sm:px-7 sm:py-4 sm:text-[10px]
+            "
+          >
+            Start a Conversation
+
+            <ArrowUpRight
+              size={15}
+              strokeWidth={1.4}
+              className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+            />
+          </a>
+        </motion.div>
+
+        {/* CONTACT INFORMATION STRIP */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="
+            grid grid-cols-1
+            border-y border-white/[0.14]
+            md:grid-cols-3
+          "
+        >
+
+          {/* EMAIL */}
+          <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@ayorix.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="
+              group flex items-center justify-between gap-4
+              py-6 transition-colors duration-300
+              hover:bg-white/[0.025]
+              sm:py-7
+              md:py-8 md:pr-6 lg:pr-9
+            "
+          >
+            <div className="flex min-w-0 items-center gap-4">
+              <Mail
+                size={18}
+                strokeWidth={1.3}
+                className="shrink-0 text-[#9B6CFF]"
+              />
+
+              <div className="min-w-0">
+                <p className="text-[9px] uppercase tracking-[0.18em] text-[#66666F]">
+                  Email Us
+                </p>
+
+                <p className="mt-2 break-all text-[13px] font-light text-[#E5E5E9] sm:text-[14px]">
+                  hello@ayorix.in
+                </p>
+              </div>
             </div>
 
-            {/* HEADING */}
-            <h2
-              id="contact-heading"
-              className="
-                max-w-[760px]
-                text-[clamp(2.6rem,6vw,5rem)]
-                font-light
-                leading-[0.94]
-                tracking-[-0.055em]
-              "
-            >
-              Prefer to connect{" "}
-              <span className="text-[#9B6CFF]">
-                directly?
-              </span>
-            </h2>
+            <ArrowUpRight
+              size={16}
+              className="shrink-0 text-[#66666F] transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#9B6CFF]"
+            />
+          </a>
 
-            {/* DESCRIPTION */}
-            <p
-              className="
-                mt-8
-                max-w-[560px]
-                text-[14px]
-                font-light
-                leading-[1.85]
-                text-[#777777]
-                sm:mt-9
-                sm:text-[15px]
-              "
-            >
-              You can reach me through email or message for any questions, ideas,
-or details you’d like to discuss before getting started.
-            </p>
-
-            {/* CTA */}
-             <a
-  href="https://mail.google.com/mail/?view=cm&fs=1&to=hello.ayorix@gmail.com"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="
-    group
-    relative
-    mt-9
-    inline-flex
-    items-center
-    gap-3
-    pb-2
-    text-[10px]
-    uppercase
-    tracking-[0.12em]
-    text-white
-    transition-colors
-    duration-300
-    hover:text-[#9B6CFF]
-    sm:mt-10
-    sm:text-[11px]
-  "
->
-              <span className="relative">
-                
-                Send an email
-
-                <span
-                  className="
-                    absolute
-                    -bottom-2
-                    left-0
-                    h-px
-                    w-0
-                    bg-[#9B6CFF]
-                    transition-all
-                    duration-300
-                    ease-out
-                    group-hover:w-full
-                  "
-                />
-              </span>
-
-              <ArrowUpRight
-                size={14}
+          {/* PHONE */}
+          <a
+            href="tel:+917671881782"
+            className="
+              group flex items-center justify-between gap-4
+              border-y border-white/[0.12] py-6
+              transition-colors duration-300
+              hover:bg-white/[0.025]
+              sm:py-7
+              md:border-x md:border-y-0 md:px-6
+              md:py-8 lg:px-9
+            "
+          >
+            <div className="flex min-w-0 items-center gap-4">
+              <Phone
+                size={18}
                 strokeWidth={1.3}
-                className="
-                  transition-transform
-                  duration-300
-                  group-hover:-translate-y-0.5
-                  group-hover:translate-x-0.5
-                "
+                className="shrink-0 text-[#9B6CFF]"
               />
-            </a>
-          </motion.div>
 
-          {/* RIGHT — CONTACT DETAILS */}
-<motion.div
-  initial={{ opacity: 0, x: 24 }}
-  whileInView={{ opacity: 1, x: 0 }}
-  viewport={{ once: true, margin: "-80px" }}
-  transition={{ duration: 0.8, ease: "easeOut" }}
-  className="
-    flex
-    flex-col
-    justify-end
-    lg:pb-2
-  "
->
-  {/* EMAIL */}
-  <a
-    href="https://mail.google.com/mail/?view=cm&fs=1&to=hello.ayorix@gmail.com"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="
-      group
-      border-t
-      border-white/[0.10]
-      py-7
-      transition-colors
-      duration-500
-      hover:border-[#9B6CFF]/[0.45]
-      sm:py-8
-    "
-  >
-    <div className="flex items-center justify-between gap-6">
-      <div className="flex items-start gap-5">
-        <Mail
-          size={16}
-          strokeWidth={1.15}
-          className="
-            mt-0.5
-            text-[#9B6CFF]
-            transition-transform
-            duration-300
-            group-hover:-translate-y-0.5
-          "
-        />
+              <div className="min-w-0">
+                <p className="text-[9px] uppercase tracking-[0.18em] text-[#66666F]">
+                  Call Us
+                </p>
 
-        <div>
-          <p
+                <p className="mt-2 text-[13px] font-light text-[#E5E5E9] sm:text-[14px]">
+                  +91 7671881782
+                </p>
+              </div>
+            </div>
+
+            <ArrowUpRight
+              size={16}
+              className="shrink-0 text-[#66666F] transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#9B6CFF]"
+            />
+          </a>
+
+          {/* WHATSAPP */}
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
             className="
-              text-[8px]
-              uppercase
-              tracking-[0.22em]
-              text-[#555555]
-              sm:text-[9px]
+              group flex items-center justify-between gap-4
+              py-6 transition-colors duration-300
+              hover:bg-white/[0.025]
+              sm:py-7
+              md:py-8 md:pl-6 lg:pl-9
             "
           >
-            Email
-          </p>
+            <div className="flex min-w-0 items-center gap-4">
+              <MessageCircle
+                size={18}
+                strokeWidth={1.3}
+                className="shrink-0 text-[#9B6CFF]"
+              />
 
-          <p
-            className="
-              mt-2
-              normal-case
-              text-[13px]
-              font-light
-              tracking-[0.01em]
-              text-[#A8A8A8]
-              transition-colors
-              duration-300
-              group-hover:text-white
-              sm:text-[14px]
-            "
-          >
-            hello.ayorix@gmail.com
-          </p>
-        </div>
-      </div>
+              <div className="min-w-0">
+                <p className="text-[9px] uppercase tracking-[0.18em] text-[#66666F]">
+                  WhatsApp
+                </p>
 
-      <ArrowUpRight
-        size={15}
-        strokeWidth={1.15}
-        className="
-          shrink-0
-          text-[#4D4D4D]
-          transition-all
-          duration-300
-          group-hover:-translate-y-1
-          group-hover:translate-x-1
-          group-hover:text-[#9B6CFF]
-        "
-      />
-    </div>
-  </a>
+                <p className="mt-2 text-[13px] font-light text-[#E5E5E9] sm:text-[14px]">
+                  Send an Enquiry
+                </p>
+              </div>
+            </div>
 
-  {/* MESSAGE */}
-  <a
-    href="https://wa.me/917671881782"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="
-      group
-      border-t
-      border-white/[0.10]
-      py-7
-      transition-colors
-      duration-500
-      hover:border-[#9B6CFF]/[0.45]
-      sm:py-8
-    "
-  >
-    <div className="flex items-center justify-between gap-6">
-      <div className="flex items-start gap-5">
-        <MessageCircle
-          size={16}
-          strokeWidth={1.15}
-          className="
-            mt-0.5
-            text-[#9B6CFF]
-            transition-transform
-            duration-300
-            group-hover:-translate-y-0.5
-          "
-        />
+            <ArrowUpRight
+              size={16}
+              className="shrink-0 text-[#66666F] transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#9B6CFF]"
+            />
+          </a>
+        </motion.div>
 
-        <div>
-          <p
-            className="
-              text-[8px]
-              uppercase
-              tracking-[0.22em]
-              text-[#555555]
-              sm:text-[9px]
-            "
-          >
-            Message
-          </p>
+        {/* AVAILABILITY */}
+        <div className="flex flex-col gap-5 pt-7 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <Clock3
+              size={14}
+              strokeWidth={1.3}
+              className="text-[#9B6CFF]"
+            />
 
-          <p
-            className="
-              mt-2
-              text-[13px]
-              font-light
-              tracking-[0.01em]
-              text-[#A8A8A8]
-              transition-colors
-              duration-300
-              group-hover:text-white
-              sm:text-[14px]
-            "
-          >
-            +91 7671881782
+            <p className="text-[10px] font-light tracking-[0.04em] text-[#777780]">
+              Monday – Saturday
+              <span className="mx-2 text-[#44444C]">/</span>
+              10:00 AM – 7:00 PM
+            </p>
+          </div>
+
+          <p className="text-[10px] font-light tracking-[0.04em] text-[#55555D]">
+            Good ideas begin with a conversation.
           </p>
         </div>
       </div>
 
-      <ArrowUpRight
-        size={15}
-        strokeWidth={1.15}
-        className="
-          shrink-0
-          text-[#4D4D4D]
-          transition-all
-          duration-300
-          group-hover:-translate-y-1
-          group-hover:translate-x-1
-          group-hover:text-[#9B6CFF]
-        "
-      />
-    </div>
-  </a>
-
-  {/* AVAILABILITY */}
-  <div
-    className="
-      border-t
-      border-white/[0.10]
-      py-7
-      sm:py-8
-    "
-  >
-    <div className="flex items-start gap-5">
-      <span
-        className="
-          mt-[5px]
-          h-[5px]
-          w-[5px]
-          shrink-0
-          rounded-full
-          bg-[#9B6CFF]
-          shadow-[0_0_12px_rgba(155,108,255,0.35)]
-        "
-      />
-
-      <div>
-        <p
-          className="
-            text-[8px]
-            uppercase
-            tracking-[0.22em]
-            text-[#555555]
-            sm:text-[9px]
-          "
-        >
-          Availability
-        </p>
-
-        <p
-          className="
-            mt-2
-            text-[13px]
-            font-light
-            tracking-[0.01em]
-            text-[#777777]
-            sm:text-[14px]
-          "
-        >
-          Mon — Sat
-          <span className="mx-2 text-[#3D3D3D]">·</span>
-          10:00 AM — 7:00 PM
-        </p>
-      </div>
-    </div>
-  </div>
-
-  {/* BRAND SIGNATURE */}
-  <div
-    className="
-      border-t
-      border-white/[0.10]
-      pt-7
-      sm:pt-8
-    "
-  >
-    <p
-      className="
-        text-[9px]
-        uppercase
-        tracking-[0.22em]
-        text-[#555555]
-      "
-    >
-      AYORIX Digital Solutions
-    </p>
-
-    <p
-      className="
-        mt-2
-        max-w-[280px]
-        text-[11px]
-        font-light
-        leading-[1.7]
-        text-[#454545]
-        sm:text-[12px]
-      "
-    >
-      Built on Values, Driven by Innovation.
-    </p>
-  </div>
-</motion.div>
-        </div>
-      </div>
-
-      {/* FULL WIDTH DIVIDER */}
+      {/* SECTION DIVIDER */}
       <div className="h-px w-full bg-white/[0.12]" />
     </section>
   );

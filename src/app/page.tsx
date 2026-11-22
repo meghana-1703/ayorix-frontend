@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 
 import Header from "../components/Header";
 import Hero from "../components/Hero";
+import EnquiryPopup from "../components/EnquiryPopup";
 
 
 // Below-the-fold sections
@@ -60,6 +61,7 @@ export default function Home() {
       <Header />
 
       <Hero />
+      <EnquiryPopup />
       <Services />
       <Work />
      

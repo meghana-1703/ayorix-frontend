@@ -1,6 +1,53 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  Code2,
+  Layers3,
+  Rocket,
+} from "lucide-react";
+
+const serviceGroups = [
+  {
+    number: "01",
+    title: "Website Development",
+    description:
+      "Build a professional digital presence with custom website development and full-stack solutions designed around your business requirements and goals.",
+    services: [
+      "Custom Website Development",
+      "Full-Stack Development",
+    ],
+    icon: Code2,
+    tag: "Build",
+  },
+  {
+    number: "02",
+    title: "UI/UX Design & Redesign",
+    description:
+      "Create intuitive digital experiences through modern UI/UX design, thoughtful layouts and professional website redesign services.",
+    services: [
+      "UI/UX Design",
+      "Website Redesign & Development",
+    ],
+    icon: Layers3,
+    tag: "Design",
+  },
+  {
+    number: "03",
+    title: "Deployment & Growth",
+    description:
+      "Launch business websites with performance optimization, reliable deployment and SEO-friendly development for better search visibility.",
+    services: [
+      "Frontend Development",
+      "Deployment & Performance",
+      "SEO & Search Visibility",
+    ],
+    icon: Rocket,
+    tag: "Launch",
+  },
+];
 
 export default function Services() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -11,6 +58,15 @@ export default function Services() {
 
     if (!section) return;
 
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) {
+      setIsVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -19,7 +75,8 @@ export default function Services() {
         }
       },
       {
-        threshold: 0.12,
+        threshold: 0.08,
+        rootMargin: "0px 0px -40px 0px",
       }
     );
 
@@ -28,421 +85,172 @@ export default function Services() {
     return () => observer.disconnect();
   }, []);
 
+  const reveal = (delay = 0) => ({
+    opacity: isVisible ? 1 : 0,
+    transform: isVisible
+      ? "translate3d(0, 0, 0)"
+      : "translate3d(0, 32px, 0)",
+    transition: `opacity 750ms ease ${delay}ms, transform 750ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,
+  });
+
   return (
     <section
       ref={sectionRef}
       id="services"
       aria-labelledby="services-heading"
-      className="relative bg-[#050505] text-white"
+      className="relative overflow-hidden bg-white text-[#111827]"
     >
       <div className="mx-auto max-w-[1440px] px-6 py-24 sm:px-10 sm:py-28 md:px-12 lg:px-16 lg:py-32 xl:px-20">
 
-        {/* SECTION INTRO */}
+        {/* Section Introduction */}
         <div
-          className={`
-            max-w-[700px]
-            transition-all duration-700 ease-out
-            ${
-              isVisible
-                ? "translate-y-0 opacity-100"
-                : "translate-y-6 opacity-0"
-            }
-          `}
+          className="max-w-[760px]"
+          style={reveal(0)}
         >
           <div className="mb-7 flex items-center gap-3 sm:mb-8">
-            <span className="h-[5px] w-[5px] shrink-0 rounded-full bg-[#9B6CFF]" />
+            <span className="h-[6px] w-[6px] rounded-full bg-[#635BDB]" />
 
-            <span className="text-[9px] uppercase tracking-[0.2em] text-[#9B6CFF] sm:text-[10px]">
-              What I Can Build
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#635BDB]">
+              Our Services
             </span>
           </div>
 
-          <h2
-            id="services-heading"
-            className="
-              text-[clamp(2.2rem,5vw,3.8rem)]
-              font-light
-              leading-[0.98]
-              tracking-[-0.05em]
-            "
-          >
-            From idea to a digital{" "}
-            <span className="text-[#9B6CFF]">
-              experience.
-            </span>
-          </h2>
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <h2
+              id="services-heading"
+              className="max-w-[700px] text-[clamp(2.4rem,5vw,4.3rem)] font-light leading-[1.02] tracking-[-0.055em] text-[#111827]"
+            >
+              Digital solutions
+              <br />
+              built around{" "}
+              <span className="font-normal text-[#635BDB]">
+                your business.
+              </span>
+            </h2>
 
-          <p className="mt-7 max-w-[520px] text-[16px] font-light leading-[1.85] text-[#777777] sm:mt-9 sm:text-[14px]">
-            Whether you’re starting something new or improving what
-            already exists, I’ll design and develop the digital
-            experience your business needs.
+            <span className="hidden pb-2 text-[11px] font-medium uppercase tracking-[0.16em] text-slate-400 lg:block">
+              01 — 03
+            </span>
+          </div>
+
+          <p
+            className="mt-7 max-w-[540px] text-[14px] font-normal leading-[1.9] text-slate-600 sm:mt-9 sm:text-[15px]"
+            style={reveal(150)}
+          >
+            AYORIX Digital Solutions delivers professional website
+            development, UI/UX design and digital development
+            services to help businesses establish and strengthen
+            their online presence.
           </p>
         </div>
 
-        {/* SERVICE GROUPS */}
+        {/* Service Cards */}
+        <div className="mt-16 grid gap-5 border-t border-slate-200 pt-8 sm:mt-20 lg:grid-cols-3 lg:gap-6">
+
+          {serviceGroups.map((service, index) => {
+            const Icon = service.icon;
+
+            return (
+              <article
+                key={service.number}
+                className="group relative flex min-h-[390px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-7 transition-[border-color,box-shadow,background-color] duration-500 hover:border-[#C9BEFF] hover:bg-[#FEFDFF] hover:shadow-[0_20px_50px_rgba(99,91,219,0.10)] sm:p-8"
+                style={{
+                  ...reveal(250 + index * 180),
+                  transitionProperty:
+                    "opacity, transform, border-color, box-shadow, background-color",
+                }}
+              >
+                {/* Card Top */}
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold tracking-[0.15em] text-slate-400 transition-colors duration-300 group-hover:text-[#635BDB]">
+                    {service.number}
+                  </span>
+
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F3F1FF] text-[#635BDB] transition-all duration-500 group-hover:rotate-[-6deg] group-hover:scale-110 group-hover:bg-[#635BDB] group-hover:text-white">
+                    <Icon
+                      size={21}
+                      strokeWidth={1.6}
+                      className="transition-transform duration-500 group-hover:scale-110"
+                    />
+                  </div>
+                </div>
+
+                {/* Card Content */}
+                <div className="mt-9">
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#8178D9]">
+                    {service.tag}
+                  </span>
+
+                  <h3 className="mt-3 text-[25px] font-medium tracking-[-0.04em] text-[#111827] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#635BDB] sm:text-[28px]">
+                    {service.title}
+                  </h3>
+
+                  <p className="mt-4 max-w-[340px] text-[13px] leading-[1.85] text-slate-500">
+                    {service.description}
+                  </p>
+                </div>
+
+                {/* Service List */}
+                <div className="mt-7 space-y-3 border-t border-slate-100 pt-6">
+                  {service.services.map((item, itemIndex) => (
+                    <div
+                      key={item}
+                      className="flex items-center gap-3 text-[12px] font-medium text-slate-700 transition-all duration-300 group-hover:translate-x-1"
+                      style={{
+                        transitionDelay: `${itemIndex * 60}ms`,
+                      }}
+                    >
+                      <span className="h-[5px] w-[5px] shrink-0 rounded-full bg-[#9B6CFF] transition-transform duration-300 group-hover:scale-150" />
+
+                      {item}
+                    </div>
+                  ))}
+                </div>
+
+                {/* Card Bottom */}
+                <div className="mt-auto flex items-center justify-between pt-8">
+                  <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                    AYORIX Digital Solutions
+                  </span>
+
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-all duration-300 group-hover:rotate-45 group-hover:border-[#635BDB] group-hover:bg-[#635BDB] group-hover:text-white">
+                    <ArrowUpRight size={16} strokeWidth={1.7} />
+                  </span>
+                </div>
+
+                {/* Animated Bottom Accent */}
+                <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-[#635BDB] transition-all duration-500 group-hover:w-full" />
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Bottom CTA */}
         <div
-          className={`
-            mt-20 border-t border-white/[0.12]
-            transition-all duration-700 delay-150 ease-out
-            sm:mt-24
-            ${
-              isVisible
-                ? "translate-y-0 opacity-100"
-                : "translate-y-8 opacity-0"
-            }
-          `}
+          className="mt-14 flex flex-col gap-5 border-t border-slate-200 pt-8 sm:mt-16 sm:flex-row sm:items-center sm:justify-between"
+          style={reveal(850)}
         >
+          <p className="max-w-[430px] text-[13px] leading-[1.8] text-slate-500">
+            Looking for a professional website or a better
+            digital experience for your business?
+          </p>
 
-          {/* 01 — BUILD */}
-          <div
-            className={`
-              group grid
-              border-b border-white/[0.12]
-              py-10
-              transition-all duration-500 ease-out
-              hover:bg-white/[0.012]
-              active:bg-white/[0.018]
-              sm:py-12
-              lg:grid-cols-[120px_1fr_280px]
-              lg:gap-10
-              ${
-                isVisible
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-5 opacity-0"
-              }
-            `}
-            style={{
-              transitionDelay: isVisible ? "250ms" : "0ms",
-            }}
+          <a
+            href="#contact"
+            className="group inline-flex w-fit items-center gap-3 rounded-md bg-[#635BDB] px-5 py-3.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#5149C6] hover:shadow-lg hover:shadow-indigo-200/60"
           >
-            {/* Number */}
-            <span
-              className="
-                text-[10px]
-                tracking-[0.16em]
-                text-[#555555]
-                transition-all duration-300
-                group-hover:text-[#9B6CFF]
-                group-active:text-[#9B6CFF]
-              "
-            >
-              01
-            </span>
+            Discuss Your Project
 
-            <div>
-              {/* Heading */}
-              <h3
-                className="
-                  text-[25px]
-                  font-light
-                  tracking-[-0.03em]
-                  text-[#D8D8D8]
-                  transition-transform duration-300
-                  group-hover:translate-x-1
-                  group-active:translate-x-1
-                  sm:text-[30px]
-                "
-              >
-                Build
-              </h3>
-
-              {/* Service Items */}
-              <div className="mt-7 space-y-4">
-
-                <p
-                  className="
-                    flex items-center gap-0
-                    text-[15px]
-                    text-[#888888]
-                    transition-all duration-300
-                    group-hover:text-[#B0B0B0]
-                    group-active:text-[#B0B0B0]
-                  "
-                >
-                  <span className="mr-0 w-0 overflow-hidden text-[#9B6CFF] transition-all duration-300 group-hover:mr-2 group-hover:w-2 group-active:mr-2 group-active:w-2">
-                    —
-                  </span>
-                  Custom Website Development
-                </p>
-
-                <p
-                  className="
-                    flex items-center
-                    text-[15px]
-                    text-[#888888]
-                    transition-all duration-300
-                    group-hover:text-[#B0B0B0]
-                    group-active:text-[#B0B0B0]
-                  "
-                >
-                  <span className="mr-0 w-0 overflow-hidden text-[#9B6CFF] transition-all duration-300 group-hover:mr-2 group-hover:w-2 group-active:mr-2 group-active:w-2">
-                    —
-                  </span>
-                  Full-Stack Development
-                </p>
-
-              </div>
-            </div>
-
-            {/* Description */}
-            <p
-              className="
-                mt-7
-                text-[15px]
-                font-light
-                leading-[1.8]
-                text-[#5F5F5F]
-                transition-colors duration-300
-                group-hover:text-[#777777]
-                group-active:text-[#777777]
-                lg:mt-1
-              "
-            >
-              Complete digital products built around your business,
-              requirements and long-term goals.
-            </p>
-          </div>
-
-          {/* 02 — DESIGN & IMPROVE */}
-          <div
-            className={`
-              group grid
-              border-b border-white/[0.12]
-              py-10
-              transition-all duration-500 ease-out
-              hover:bg-white/[0.012]
-              active:bg-white/[0.018]
-              sm:py-12
-              lg:grid-cols-[120px_1fr_280px]
-              lg:gap-10
-              ${
-                isVisible
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-5 opacity-0"
-              }
-            `}
-            style={{
-              transitionDelay: isVisible ? "400ms" : "0ms",
-            }}
-          >
-            {/* Number */}
-            <span
-              className="
-                text-[10px]
-                tracking-[0.16em]
-                text-[#555555]
-                transition-all duration-300
-                group-hover:text-[#9B6CFF]
-                group-active:text-[#9B6CFF]
-              "
-            >
-              02
-            </span>
-
-            <div>
-              {/* Heading */}
-              <h3
-                className="
-                  text-[25px]
-                  font-light
-                  tracking-[-0.03em]
-                  text-[#D8D8D8]
-                  transition-transform duration-300
-                  group-hover:translate-x-1
-                  group-active:translate-x-1
-                  sm:text-[30px]
-                "
-              >
-                Design & Improve
-              </h3>
-
-              {/* Service Items */}
-              <div className="mt-7 space-y-4">
-
-                <p
-                  className="
-                    flex items-center
-                    text-[15px]
-                    text-[#888888]
-                    transition-all duration-300
-                    group-hover:text-[#B0B0B0]
-                    group-active:text-[#B0B0B0]
-                  "
-                >
-                  <span className="mr-0 w-0 overflow-hidden text-[#9B6CFF] transition-all duration-300 group-hover:mr-2 group-hover:w-2 group-active:mr-2 group-active:w-2">
-                    —
-                  </span>
-                  UI/UX Design
-                </p>
-
-                <p
-                  className="
-                    flex items-center
-                    text-[15px]
-                    text-[#888888]
-                    transition-all duration-300
-                    group-hover:text-[#B0B0B0]
-                    group-active:text-[#B0B0B0]
-                  "
-                >
-                  <span className="mr-0 w-0 overflow-hidden text-[#9B6CFF] transition-all duration-300 group-hover:mr-2 group-hover:w-2 group-active:mr-2 group-active:w-2">
-                    —
-                  </span>
-                  Website Redesign & Development
-                </p>
-
-              </div>
-            </div>
-
-            {/* Description */}
-            <p
-              className="
-                mt-7
-                text-[15px]
-                font-light
-                leading-[1.8]
-                text-[#5F5F5F]
-                transition-colors duration-300
-                group-hover:text-[#777777]
-                group-active:text-[#777777]
-                lg:mt-1
-              "
-            >
-              Refine an existing digital presence or create an
-              interface that feels clear, modern and intentional.
-            </p>
-          </div>
-
-          {/* 03 — LAUNCH & GROW */}
-          <div
-            className={`
-              group grid
-              border-b border-white/[0.12]
-              py-10
-              transition-all duration-500 ease-out
-              hover:bg-white/[0.012]
-              active:bg-white/[0.018]
-              sm:py-12
-              lg:grid-cols-[120px_1fr_280px]
-              lg:gap-10
-              ${
-                isVisible
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-5 opacity-0"
-              }
-            `}
-            style={{
-              transitionDelay: isVisible ? "550ms" : "0ms",
-            }}
-          >
-            {/* Number */}
-            <span
-              className="
-                text-[10px]
-                tracking-[0.16em]
-                text-[#555555]
-                transition-all duration-300
-                group-hover:text-[#9B6CFF]
-                group-active:text-[#9B6CFF]
-              "
-            >
-              03
-            </span>
-
-            <div>
-              {/* Heading */}
-              <h3
-                className="
-                  text-[25px]
-                  font-light
-                  tracking-[-0.03em]
-                  text-[#D8D8D8]
-                  transition-transform duration-300
-                  group-hover:translate-x-1
-                  group-active:translate-x-1
-                  sm:text-[30px]
-                "
-              >
-                Launch & Grow
-              </h3>
-
-              {/* Service Items */}
-              <div className="mt-7 space-y-4">
-
-                <p
-                  className="
-                    flex items-center
-                    text-[15px]
-                    text-[#888888]
-                    transition-all duration-300
-                    group-hover:text-[#B0B0B0]
-                    group-active:text-[#B0B0B0]
-                  "
-                >
-                  <span className="mr-0 w-0 overflow-hidden text-[#9B6CFF] transition-all duration-300 group-hover:mr-2 group-hover:w-2 group-active:mr-2 group-active:w-2">
-                    —
-                  </span>
-                  Frontend Development
-                </p>
-
-                <p
-                  className="
-                    flex items-center
-                    text-[15px]
-                    text-[#888888]
-                    transition-all duration-300
-                    group-hover:text-[#B0B0B0]
-                    group-active:text-[#B0B0B0]
-                  "
-                >
-                  <span className="mr-0 w-0 overflow-hidden text-[#9B6CFF] transition-all duration-300 group-hover:mr-2 group-hover:w-2 group-active:mr-2 group-active:w-2">
-                    —
-                  </span>
-                  Deployment & Performance
-                </p>
-
-                <p
-                  className="
-                    flex items-center
-                    text-[15px]
-                    text-[#888888]
-                    transition-all duration-300
-                    group-hover:text-[#B0B0B0]
-                    group-active:text-[#B0B0B0]
-                  "
-                >
-                  <span className="mr-0 w-0 overflow-hidden text-[#9B6CFF] transition-all duration-300 group-hover:mr-2 group-hover:w-2 group-active:mr-2 group-active:w-2">
-                    —
-                  </span>
-                  SEO & Search Visibility
-                </p>
-
-              </div>
-            </div>
-
-            {/* Description */}
-            <p
-              className="
-                mt-7
-                text-[15px]
-                font-light
-                leading-[1.8]
-                text-[#5F5F5F]
-                transition-colors duration-300
-                group-hover:text-[#777777]
-                group-active:text-[#777777]
-                lg:mt-1
-              "
-            >
-              Get your website ready for real users with
-              performance, deployment and search visibility in mind.
-            </p>
-          </div>
-
+            <ArrowUpRight
+              size={15}
+              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+            />
+          </a>
         </div>
       </div>
-      <div className="h-px w-full bg-white/[0.12]" />
-      
+
+      {/* Section Divider */}
+      <div className="h-px w-full bg-slate-200" />
     </section>
   );
 }

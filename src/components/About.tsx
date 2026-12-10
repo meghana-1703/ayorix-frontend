@@ -72,15 +72,16 @@ export default function About() {
           </div>
 
           <p className="max-w-[460px] text-[14px] font-medium leading-[1.9] text-[#50505F] lg:justify-self-end">
-            AYORIX Digital Solutions is a digital solutions company built
-            on the belief that meaningful technology begins with strong
-            values and a clear vision.
+            AYORIX Digital Solutions is an MSME-registered digital
+            solutions company in India, focused on professional website
+            development, custom web applications, UI/UX design and
+            modern digital experiences for businesses.
             <br />
             <br />
-            Driven by innovation and a commitment to quality, AYORIX
-            believes in creating lasting value through thoughtful
-            execution, continuous improvement and a forward-looking
-            approach to technology.
+            Built on strong values and driven by innovation, AYORIX
+            focuses on delivering quality, building lasting business
+            relationships and creating meaningful value through
+            thoughtful technology and continuous improvement.
           </p>
         </motion.div>
 
@@ -105,9 +106,10 @@ export default function About() {
               </h3>
 
               <p className="mt-5 max-w-[400px] text-[13px] font-medium leading-[1.9] text-[#50505F]">
-                A forward-looking digital solutions enterprise focused
-                on building credibility, encouraging innovation and
-                creating meaningful impact through technology.
+                As an MSME-registered enterprise, AYORIX is focused
+                on building business credibility, encouraging
+                innovation and creating meaningful impact through
+                reliable digital solutions and technology.
               </p>
             </div>
 

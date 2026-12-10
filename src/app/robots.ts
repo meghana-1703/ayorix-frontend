@@ -1,4 +1,7 @@
+
 import type { MetadataRoute } from "next";
+
+const siteUrl = "https://www.ayorix.in";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://www.ayorix.in/sitemap.xml",
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

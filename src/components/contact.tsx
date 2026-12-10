@@ -78,9 +78,12 @@ export default function Contact() {
           </h2>
 
           <p className="mx-auto mt-7 max-w-[540px] text-[13px] font-light leading-[1.9] text-[#85858D] sm:mt-8 sm:text-[14px]">
-            Looking to establish your business online or take
-            your digital presence further? Tell us what you
-            have in mind. Let's find the right way forward.
+            Looking for professional website development, a business
+            website, custom web application or UI/UX design? AYORIX
+            Digital Solutions helps businesses build a strong online
+            presence through thoughtful design and reliable digital
+            development. Tell us about your project and let's find
+            the right way forward.
           </p>
 
           <a
@@ -158,7 +161,7 @@ export default function Contact() {
 
           {/* PHONE */}
           <a
-            href="tel:+917671881782"
+            href="tel:+919346260962"
             className="
               group flex items-center justify-between gap-4
               border-y border-white/[0.12] py-6
@@ -182,7 +185,7 @@ export default function Contact() {
                 </p>
 
                 <p className="mt-2 text-[13px] font-light text-[#E5E5E9] sm:text-[14px]">
-                  +91 7671881782
+                  +91 9346260962
                 </p>
               </div>
             </div>

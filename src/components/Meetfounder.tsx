@@ -28,7 +28,7 @@ export default function MeetFounder() {
 
               <img
                 src="/projects/founder.png"
-                alt="Meghana, Founder of AYORIX Digital Solutions"
+                alt="Meghana, Founder and CEO of AYORIX Digital Solutions"
                 className="absolute inset-0 h-full w-full object-cover object-center"
               />
 
@@ -87,17 +87,20 @@ export default function MeetFounder() {
 
             {/* INTRODUCTION */}
             <p className="mt-8 max-w-[530px] text-[15px] font-medium leading-[1.9] text-[#50505C] sm:mt-10 sm:text-[16px]">
-              I’m Meghana, Founder of AYORIX Digital Solutions. I started
-              AYORIX with a belief that meaningful digital experiences
-              should be built with clarity, creativity and purpose.
+              I’m Meghana, Founder and CEO of AYORIX Digital Solutions,
+              an MSME-registered digital solutions company. I founded
+              AYORIX with a belief that businesses deserve professional
+              websites and meaningful digital experiences built with
+              clarity, creativity and purpose.
             </p>
 
             {/* FOUNDER MESSAGE */}
             <p className="mt-5 max-w-[530px] text-[14px] font-normal leading-[1.9] text-[#666572] sm:text-[15px]">
-              My approach is centred on understanding each business,
-              recognising its vision and translating ideas into thoughtful
-              digital experiences. I believe in taking responsibility for
-              every detail and building relationships through trust,
+              My approach to website development and digital solutions
+              begins with understanding each business, recognising its
+              vision and translating ideas into thoughtful digital
+              experiences. I believe in taking responsibility for every
+              detail and building lasting relationships through trust,
               transparency and consistent effort.
             </p>
 
@@ -110,7 +113,7 @@ export default function MeetFounder() {
                   Meghana
                 </p>
                 <p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-[#85838F]">
-                  Founder, AYORIX Digital Solutions
+                  Founder & CEO, AYORIX Digital Solutions
                 </p>
               </div>
             </div>

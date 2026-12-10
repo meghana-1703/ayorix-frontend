@@ -1,59 +1,83 @@
+
 import type { Metadata } from "next";
 import "./globals.css";
 import PageLoader from "../components/PageLoader";
 
+const siteUrl = "https://www.ayorix.in";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "AYORIX Digital Solutions",
+      alternateName: "AYORIX",
+      url: siteUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}/projects/ayorix-logo.jpeg`,
+      },
+      image: `${siteUrl}/projects/ayorix-logo.jpeg`,
+      description:
+        "AYORIX Digital Solutions is an MSME-registered digital solutions company providing professional website development, custom web applications, UI/UX design and SEO services.",
+      sameAs: [
+        "https://www.linkedin.com/company/ayorixdigitals/",
+        "https://www.instagram.com/ayorix_digital_solutions/",
+        "https://github.com/AYORIX-Digital-Solutions",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: "AYORIX Digital Solutions",
+      alternateName: "AYORIX",
+      url: siteUrl,
+      publisher: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      inLanguage: "en",
+    },
+  ],
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.ayorix.in"),
+  metadataBase: new URL(siteUrl),
+
+  applicationName: "AYORIX Digital Solutions",
 
   title: {
-    default: "AYORIX — Digital Solutions",
-    template: "%s | AYORIX",
+    default: "AYORIX Digital Solutions | Website Development",
+    template: "%s | AYORIX Digital Solutions",
   },
 
   description:
-    "AYORIX is a premium freelance digital brand creating custom websites, UI/UX experiences and modern frontend solutions for businesses. Work directly with the developer.",
+    "AYORIX Digital Solutions is an MSME-registered digital solutions company providing professional website development, custom web applications, UI/UX design and SEO services for businesses.",
 
   keywords: [
-    "AYORIX",
     "AYORIX Digital Solutions",
-    "AYORIX freelancer",
-    "AYORIX web developer",
-    "AYORIX web designer",
-    "AYORIX website development",
-
-    "freelance web developer",
-    "freelance website developer",
-    "freelance web designer",
-    "freelance website designer",
-    "freelance UI UX designer",
-    "freelance frontend developer",
-    "freelance website development",
-    "freelance web design services",
-
-    "custom website freelancer",
-    "business website freelancer",
-    "professional website freelancer",
-    "website developer for small business",
-    "freelance website developer for small business",
-    "freelance web designer for small business",
-    "custom website development freelancer",
-
-    "premium freelance web designer",
-    "premium freelance web developer",
-    "premium website designer",
-    "custom premium website design",
-
-    "freelance React developer",
-    "freelance Next.js developer",
-    "freelance frontend developer",
-    "SEO friendly website freelancer",
-
-    "freelance web developer India",
-    "freelance web designer India",
-    "freelance website developer Hyderabad",
-    "freelance web designer Hyderabad",
-    "freelance frontend developer Hyderabad",
+    "AYORIX",
+    "website development company",
+    "website development services",
+    "custom website development",
+    "business website development",
+    "corporate website development",
+    "professional web design",
+    "UI UX design services",
+    "web application development",
+    "Next.js development",
+    "React development",
+    "responsive website design",
+    "SEO friendly website development",
+    "digital solutions India",
+    "web development Telangana",
+    "web development Hyderabad",
+    "MSME registered digital solutions",
   ],
+
+  alternates: {
+    canonical: "/",
+  },
 
   robots: {
     index: true,
@@ -72,26 +96,27 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "AYORIX — Digital Solutions",
+    title: "AYORIX Digital Solutions | Website Development",
     description:
-      "Custom websites, UI/UX and modern digital solutions — built directly with the developer.",
+      "AYORIX Digital Solutions provides professional website development, custom web applications, UI/UX design and digital experiences for businesses.",
+    url: siteUrl,
     type: "website",
-    siteName: "AYORIX",
+    siteName: "AYORIX Digital Solutions",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "AYORIX — Premium Freelance Digital Brand",
+        alt: "AYORIX Digital Solutions - Built on Values. Driven by Innovation.",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "AYORIX — Premium Freelance Web Developer",
+    title: "AYORIX Digital Solutions | Website Development",
     description:
-      "Custom websites, UI/UX and modern digital solutions — built directly with the developer.",
+      "Professional website development, custom web applications and UI/UX design by AYORIX Digital Solutions.",
     images: ["/og-image.png"],
   },
 };
@@ -103,8 +128,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData),
+          }}
+        />
+
         <PageLoader />
         {children}
       </body>

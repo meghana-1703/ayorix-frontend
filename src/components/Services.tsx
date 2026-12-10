@@ -14,10 +14,11 @@ const serviceGroups = [
     number: "01",
     title: "Website Development",
     description:
-      "Build a professional digital presence with custom website development and full-stack solutions designed around your business requirements and goals.",
+      "Professional website development tailored to your business, from responsive business websites and corporate websites to custom web applications and full-stack solutions.",
     services: [
       "Custom Website Development",
-      "Full-Stack Development",
+      "Business & Corporate Websites",
+      "Full-Stack Web Applications",
     ],
     icon: Code2,
     tag: "Build",
@@ -26,10 +27,11 @@ const serviceGroups = [
     number: "02",
     title: "UI/UX Design & Redesign",
     description:
-      "Create intuitive digital experiences through modern UI/UX design, thoughtful layouts and professional website redesign services.",
+      "User-focused UI/UX design and website redesign services that combine intuitive navigation, modern layouts and responsive experiences across devices.",
     services: [
       "UI/UX Design",
-      "Website Redesign & Development",
+      "Responsive Website Design",
+      "Website Redesign",
     ],
     icon: Layers3,
     tag: "Design",
@@ -38,11 +40,11 @@ const serviceGroups = [
     number: "03",
     title: "Deployment & Growth",
     description:
-      "Launch business websites with performance optimization, reliable deployment and SEO-friendly development for better search visibility.",
+      "Reliable website deployment, performance optimization and SEO-friendly development to help businesses build a stronger online presence and improve search visibility.",
     services: [
       "Frontend Development",
-      "Deployment & Performance",
-      "SEO & Search Visibility",
+      "Website Deployment & Performance",
+      "Technical SEO & Optimization",
     ],
     icon: Rocket,
     tag: "Launch",
@@ -137,16 +139,16 @@ export default function Services() {
             className="mt-7 max-w-[540px] text-[14px] font-normal leading-[1.9] text-slate-600 sm:mt-9 sm:text-[15px]"
             style={reveal(150)}
           >
-            AYORIX Digital Solutions delivers professional website
-            development, UI/UX design and digital development
-            services to help businesses establish and strengthen
-            their online presence.
+            AYORIX Digital Solutions provides professional website
+            development, custom web applications, UI/UX design,
+            responsive website design and digital development services
+            to help businesses establish and strengthen their online
+            presence.
           </p>
         </div>
 
         {/* Service Cards */}
         <div className="mt-16 grid gap-5 border-t border-slate-200 pt-8 sm:mt-20 lg:grid-cols-3 lg:gap-6">
-
           {serviceGroups.map((service, index) => {
             const Icon = service.icon;
 
@@ -231,7 +233,7 @@ export default function Services() {
           style={reveal(850)}
         >
           <p className="max-w-[430px] text-[13px] leading-[1.8] text-slate-500">
-            Looking for a professional website or a better
+            Looking for professional website development or a better
             digital experience for your business?
           </p>
 

@@ -8,18 +8,18 @@ import { ArrowUpRight, ExternalLink } from "lucide-react";
 const projects = [
   {
     title: "Government ATC Kataram",
-    category: "Education & Institutions",
+    category: "Education & Institutional Website",
     description:
-      "A professional institutional website designed to make essential information accessible through a clear and responsive experience.",
+      "A professional institutional website developed by AYORIX Digital Solutions to present essential information through a clear, accessible and responsive online experience.",
     technologies: ["Website Development", "Responsive Design", "Deployment"],
     image: "/projects/govt-atc-kataram.jpeg",
     url: "https://govt-atc-kataram.vercel.app/",
   },
   {
     title: "Sri Srinivasa Medical & General Store",
-    category: "Healthcare Retail",
+    category: "Healthcare & Retail Website",
     description:
-      "A digital presence for a local medical store, designed around accessible information, easy navigation and customer enquiries.",
+      "A responsive medical store website developed to improve online visibility, present business information and make customer enquiries easier.",
     technologies: ["React", "Tailwind CSS", "SEO"],
     image: "/projects/sri-srinivasa-medical.webp",
     url: "https://sri-srinivasa-medical-store.vercel.app/",
@@ -28,7 +28,7 @@ const projects = [
     title: "Sri Hanuman Enterprises",
     category: "Business Website",
     description:
-      "A business website developed to present company information and establish a professional online presence.",
+      "A professional business website created to showcase company information, strengthen its digital presence and make essential details accessible to customers.",
     technologies: ["Website Development", "Responsive Design", "SEO"],
     image: "/projects/enterprices.png",
     url: "https://sree-hanuman-enterprises.vercel.app/",
@@ -37,7 +37,7 @@ const projects = [
     title: "Meghana's Personal Portfolio",
     category: "Personal Portfolio",
     description:
-      "A portfolio showcasing development capabilities, selected projects and professional work in a responsive digital format.",
+      "A personal developer portfolio showcasing technical capabilities, selected projects and professional work through a responsive digital experience.",
     technologies: ["React", "Full-Stack", "SEO"],
     image: "/projects/portfolio.webp",
     url: "https://meghana-portfolio-virid.vercel.app/",
@@ -89,7 +89,7 @@ export default function Work() {
               <span className="h-[6px] w-[6px] rounded-full bg-[#635BDB]" />
 
               <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#635BDB]">
-                Our Portfolio
+                AYORIX Digital Solutions Portfolio
               </span>
             </div>
 
@@ -102,8 +102,9 @@ export default function Work() {
           </div>
 
           <p className="max-w-[340px] text-[13px] leading-6 text-[#777783] lg:justify-self-end">
-            A closer look at digital experiences created with thoughtful
-            design and development.
+            Explore selected website development projects and digital
+            experiences created by AYORIX Digital Solutions through
+            thoughtful design and development.
           </p>
         </div>
 
@@ -123,7 +124,7 @@ export default function Work() {
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[#E9E9EF]">
                 <Image
                   src={project.image}
-                  alt={`${project.title} website preview`}
+                  alt={`${project.title} website developed by AYORIX Digital Solutions`}
                   fill
                   sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 620px"
                   className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"

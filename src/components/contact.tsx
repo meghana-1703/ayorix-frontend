@@ -13,7 +13,7 @@ import {
 const whatsappMessage =
   "Hello AYORIX Digital Solutions! I'm interested in your services and would like to discuss a project. Please share more details.";
 
-const whatsappLink = `https://wa.me/919346260962?text=${encodeURIComponent(
+const whatsappLink = `https://wa.me/917671881782?text=${encodeURIComponent(
   whatsappMessage
 )}`;
 

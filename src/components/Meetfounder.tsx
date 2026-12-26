@@ -4,6 +4,27 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
+const founders = [
+  {
+    name: "Meghana",
+    role: "Founder & CEO",
+    image: "/projects/founder.png",
+    position: "center 15%",
+    zoom: 1.55,
+    message:
+      "AYORIX Digital Solutions was founded with a clear vision: to help businesses establish a strong and meaningful digital presence. As Founder and CEO, I focus on shaping the company's direction, understanding business needs and ensuring every solution reflects quality, creativity and purpose. My goal is to build a company that businesses can trust for thoughtful digital solutions and lasting value.",
+  },
+  {
+    name: "Harshith",
+    role: "Co-Founder",
+    image: "/projects/cofounder.jpeg",
+    position: "center 50%",
+    zoom: 1.0,
+    message:
+      "As Co-Founder of AYORIX Digital Solutions, I focus on contributing to the company's growth and strengthening the way we approach digital solutions. I believe in thoughtful decision-making, maintaining high standards and creating solutions that address real business needs. My aim is to help build a reliable digital solutions company that delivers meaningful results.",
+  },
+];
+
 export default function MeetFounder() {
   return (
     <section
@@ -11,130 +32,124 @@ export default function MeetFounder() {
       aria-labelledby="founder-heading"
       className="relative overflow-hidden bg-[#F1F2F7] text-[#17171D]"
     >
-      <div className="mx-auto max-w-[1440px] px-6 py-24 sm:px-10 sm:py-28 md:px-12 lg:px-16 lg:py-32 xl:px-20">
+      <div className="mx-auto max-w-[1250px] px-6 py-20 sm:px-10 sm:py-24 lg:px-14 lg:py-28">
 
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 xl:gap-28">
+        {/* SECTION HEADER */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.65 }}
+          className="mb-14 sm:mb-16"
+        >
+          <div className="mb-5 flex items-center gap-3">
+            <span className="h-[5px] w-[5px] rounded-full bg-[#9B6CFF]" />
+            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8063C2]">
+              Leadership
+            </span>
+          </div>
 
-          {/* LEFT — FOUNDER PORTRAIT */}
-          <motion.div
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative mx-auto w-full max-w-[480px] lg:mx-0"
+          <h2
+            id="founder-heading"
+            className="text-[clamp(2.5rem,5vw,4.3rem)] font-light leading-[1.05] tracking-[-0.055em]"
           >
-            {/* IMAGE FRAME */}
-            <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#E8E8F0]">
+            People Behind{" "}
+            <span className="text-[#8C6BCB]">AYORIX.</span>
+          </h2>
 
-              <img
-                src="/projects/founder.png"
-                alt="Meghana, Founder and CEO of AYORIX Digital Solutions"
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
+          <p className="mt-5 max-w-xl text-[14px] leading-[1.9] text-[#686775] sm:text-[15px]">
+            The leadership and vision shaping our approach to digital
+            solutions.
+          </p>
+        </motion.div>
 
-              {/* SUBTLE IMAGE OVERLAY */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
-
-              {/* IMAGE CORNER DETAIL */}
-              <div className="absolute bottom-5 left-5 h-10 w-10 border-b border-l border-white/70" />
-              <div className="absolute right-5 top-5 h-10 w-10 border-r border-t border-white/70" />
-            </div>
-
-            {/* FLOATING FOUNDER LABEL */}
-            <div className="absolute -bottom-5 right-0 bg-white px-5 py-4 shadow-[0_12px_40px_rgba(25,20,45,0.08)] sm:-right-5 sm:px-7 sm:py-5">
-              <p className="text-[9px] uppercase tracking-[0.2em] text-[#8B72C9]">
-                Founder & CEO
-              </p>
-              <p className="mt-1 text-[15px] font-medium tracking-[-0.02em] text-[#24232B]">
-                Meghana
-              </p>
-            </div>
-
-            {/* DECORATIVE ACCENT */}
-            <div
-              aria-hidden="true"
-              className="absolute -left-3 -top-3 -z-0 h-24 w-24 border-l border-t border-[#9B6CFF]/30"
-            />
-          </motion.div>
-
-          {/* RIGHT — FOUNDER STORY */}
-          <motion.div
-            initial={{ opacity: 0, x: 28 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, delay: 0.12, ease: "easeOut" }}
-            className="relative z-10"
-          >
-
-            {/* SECTION LABEL */}
-            <div className="mb-7 flex items-center gap-3 sm:mb-9">
-              <span className="h-[5px] w-[5px] rounded-full bg-[#9B6CFF]" />
-              <span className="text-[9px] font-medium uppercase tracking-[0.2em] text-[#8063C2] sm:text-[10px]">
-                Meet the Founder
-              </span>
-            </div>
-
-            {/* HEADING */}
-            <h2
-              id="founder-heading"
-              className="max-w-[650px] text-[clamp(2.4rem,5vw,4.3rem)] font-light leading-[1.04] tracking-[-0.055em]"
+        {/* FOUNDER CARDS */}
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
+          {founders.map((person, index) => (
+            <motion.article
+              key={person.name}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{
+                duration: 0.65,
+                delay: index * 0.12,
+              }}
+              className="overflow-hidden rounded-[18px] border border-[#E2DFE9] bg-white shadow-[0_10px_35px_rgba(40,30,70,0.045)]"
             >
-              A vision shaped by purpose.
-              <span className="mt-1 block text-[#8C6BCB]">
-                A journey led by Meghana.
-              </span>
-            </h2>
-
-            {/* INTRODUCTION */}
-            <p className="mt-8 max-w-[530px] text-[15px] font-medium leading-[1.9] text-[#50505C] sm:mt-10 sm:text-[16px]">
-              I’m Meghana, Founder and CEO of AYORIX Digital Solutions,
-              an MSME-registered digital solutions company. I founded
-              AYORIX with a belief that businesses deserve professional
-              websites and meaningful digital experiences built with
-              clarity, creativity and purpose.
-            </p>
-
-            {/* FOUNDER MESSAGE */}
-            <p className="mt-5 max-w-[530px] text-[14px] font-normal leading-[1.9] text-[#666572] sm:text-[15px]">
-              My approach to website development and digital solutions
-              begins with understanding each business, recognising its
-              vision and translating ideas into thoughtful digital
-              experiences. I believe in taking responsibility for every
-              detail and building lasting relationships through trust,
-              transparency and consistent effort.
-            </p>
-
-            {/* FOUNDER SIGNATURE */}
-            <div className="mt-9 flex items-center gap-4 sm:mt-11">
-              <span className="h-px w-10 bg-[#9B6CFF]" />
-
-              <div>
-                <p className="text-[13px] font-medium tracking-[0.01em] text-[#292832]">
-                  Meghana
-                </p>
-                <p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-[#85838F]">
-                  Founder & CEO, AYORIX Digital Solutions
-                </p>
+              {/* LIGHT GREY PHOTO SECTION */}
+              <div className="flex min-h-[330px] items-center justify-center bg-[#EBEAF0] px-6 py-10 sm:min-h-[370px]">
+                <div className="h-[255px] w-[255px] overflow-hidden rounded-full bg-[#DDDCE4] sm:h-[275px] sm:w-[275px]">
+                  <img
+                    src={person.image}
+                    alt={`${person.name} - ${person.role}`}
+                    className="h-full w-full object-cover"
+                    style={{
+                      objectPosition: person.position,
+                      transform: `scale(${person.zoom})`,
+                    }}
+                  />
+                </div>
               </div>
-            </div>
 
-            {/* CTA */}
-            <a
-              href="#contact"
-              className="group mt-10 inline-flex items-center gap-3 border-b border-[#B8A6DC] pb-2 text-[10px] font-medium uppercase tracking-[0.15em] text-[#292832] transition-colors duration-300 hover:border-[#8C6BCB] hover:text-[#8C6BCB] sm:mt-12 sm:text-[11px]"
-            >
-              <span>Let’s build something meaningful</span>
-              <ArrowUpRight
-                size={15}
-                strokeWidth={1.4}
-                className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-              />
-            </a>
-          </motion.div>
+              {/* WHITE CONTENT SECTION */}
+              <div className="bg-white px-7 py-8 sm:px-10 sm:py-10">
+
+                {/* NAME AND DESIGNATION */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-[30px] font-light tracking-[-0.045em] text-[#24232B] sm:text-[35px]">
+                      {person.name}
+                    </h3>
+
+                    <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.19em] text-[#8C6BCB]">
+                      {person.role}
+                    </p>
+                  </div>
+
+                  <span className="h-px w-12 bg-[#B8A6DC]" />
+                </div>
+
+                {/* DIVIDER */}
+                <div className="my-6 h-px w-full bg-[#EAE7EF]" />
+
+                {/* MESSAGE */}
+                <p className="text-[13px] leading-[2] text-[#656471] sm:text-[14px]">
+                  {person.message}
+                </p>
+
+                {/* SIGNATURE */}
+                <div className="mt-8 flex items-center gap-3">
+                  <span className="h-px w-7 bg-[#9B6CFF]" />
+                  <span className="text-[11px] font-medium tracking-[0.06em] text-[#777582]">
+                    {person.name}
+                  </span>
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+
+        {/* BOTTOM CTA */}
+        <div className="mt-16 flex flex-col gap-5 border-t border-[#D9DAE3] pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[13px] text-[#777582]">
+            Thoughtful solutions. Meaningful digital experiences.
+          </p>
+
+          <a
+            href="#contact"
+            className="group inline-flex w-fit items-center gap-3 border-b border-[#B8A6DC] pb-2 text-[10px] font-medium uppercase tracking-[0.16em] text-[#292832] transition-colors hover:border-[#8C6BCB] hover:text-[#8C6BCB]"
+          >
+            Let’s build something meaningful
+            <ArrowUpRight
+              size={15}
+              strokeWidth={1.5}
+              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+            />
+          </a>
         </div>
       </div>
 
-      {/* BOTTOM DIVIDER */}
       <div className="h-px w-full bg-[#D9DAE3]" />
     </section>
   );
